@@ -10,6 +10,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 - Guías de contribución y traducción, plantillas de issues/PR, SECURITY.md y CI con shellcheck.
 
 ### Corregido
+- `settarget` nunca escribía el bloque en `/etc/hosts` (`[[ -s /dev/stdin ]]` es falso en tuberías) y `clear` leía y truncaba `/etc/hosts` a la vez, con riesgo de vaciarlo.
 - Avisos de shellcheck en `sync.sh`, `20-docker.sh`, `30-hyprland.sh` y `htb_target.sh`.
 
 ## [1.0.0] - 2026-12-20

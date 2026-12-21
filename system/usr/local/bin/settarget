@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-HOSTS_FILE="/etc/hosts"
+# SETTARGET_HOSTS_FILE permite probar con un archivo que no sea /etc/hosts
+HOSTS_FILE="${SETTARGET_HOSTS_FILE:-/etc/hosts}"
 TAG_BEGIN="# [settarget] BEGIN"
 TAG_END="# [settarget] END"
 
 require_root() {
-  if [[ $EUID -ne 0 ]]; then
+  # Solo hace falta root si no podemos escribir el archivo de hosts
+  if [[ $EUID -ne 0 && ! -w $HOSTS_FILE ]]; then
     # reejecuta con sudo preservando args
     exec sudo -- "$0" "$@"
   fi
@@ -18,29 +20,35 @@ backup_hosts() {
   cp -f "$HOSTS_FILE" "${HOSTS_FILE}.bak-${ts}"
 }
 
-# Escribe un nuevo contenido (stdin) dentro del bloque marcado.
+# Quita el bloque gestionado y, si stdin trae líneas, lo vuelve a añadir al final.
+# Antes: [[ -s /dev/stdin ]] es siempre falso en una tubería (el bloque nunca se
+# escribía) y 'cat tmp | tee tmp' leía y truncaba el mismo archivo a la vez.
 write_block() {
-  local tmp; tmp="$(mktemp)"
-  # Quita bloque previo (si existe)
+  local content tmp
+  content="$(cat)"
+  tmp="$(mktemp)"
+  strip_block > "$tmp"
+  if [[ -n ${content//[[:space:]]/} ]]; then
+    { echo "$TAG_BEGIN"; printf '%s\n' "$content"; echo "$TAG_END"; } >> "$tmp"
+  fi
+  install_hosts "$tmp"
+}
+
+# Contenido de hosts sin el bloque gestionado
+strip_block() {
   awk -v b="$TAG_BEGIN" -v e="$TAG_END" '
     BEGIN{skip=0}
     $0==b{skip=1; next}
     $0==e{skip=0; next}
     skip==0{print}
-  ' "$HOSTS_FILE" > "$tmp"
+  ' "$HOSTS_FILE"
+}
 
-  # Añade bloque nuevo al final (si hay contenido en stdin)
-  if [[ -s /dev/stdin ]]; then
-    {
-      cat "$tmp"
-      echo "$TAG_BEGIN"
-      cat
-      echo "$TAG_END"
-    } | tee "$tmp" >/dev/null
-  fi
-
+# Copia el archivo preparado sobre hosts (backup antes), conservando permisos
+install_hosts() {
+  local tmp="$1"
   backup_hosts
-  cat "$tmp" | sudo tee "$HOSTS_FILE" >/dev/null
+  cat "$tmp" > "$HOSTS_FILE"
   rm -f "$tmp"
 }
 
@@ -82,13 +90,8 @@ main() {
 
     clear)
       require_root "$@"
-      # Reescribe /etc/hosts sin el bloque
-      awk -v b="$TAG_BEGIN" -v e="$TAG_END" '
-        BEGIN{skip=0}
-        $0==b{skip=1; next}
-        $0==e{skip=0; next}
-        skip==0{print}
-      ' "$HOSTS_FILE" | (backup_hosts; sudo tee "$HOSTS_FILE" >/dev/null)
+      # Reescribe hosts sin el bloque (sin leer y truncar el mismo archivo a la vez)
+      write_block < /dev/null
       echo "✔ Bloque [settarget] eliminado de $HOSTS_FILE"
       ;;
 
