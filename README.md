@@ -173,6 +173,11 @@ Tema **catppuccin mocha** (barra arriba). Plugins:
 Cambiar el sabor del tema: `@catppuccin_flavor` en `~/.tmux.conf` (latte, frappe, macchiato, mocha).
 Gestionar plugins: `prefix + I` instala, `prefix + U` actualiza y `prefix + Alt+u` borra los que quitaste.
 
+### fastfetch
+`ff` muestra el logo de Kali, el sistema y una sección **HTB** (IP de tun0, target activo y contenedores Docker).
+Config: `~/.config/fastfetch/htb.jsonc` (no toca las de KooL). Sale sola al **crear** una sesión de tmux,
+no en cada split ni al reengancharse; para desactivarlo: `export FASTFETCH_ON_START=0` en `~/.zshrc.local`.
+
 ### Funciones / alias de zsh
 | Comando | Qué hace |
 |---|---|
@@ -183,6 +188,7 @@ Gestionar plugins: `prefix + I` instala, `prefix + U` actualiza y `prefix + Alt+
 | `z <dir>` / `zi` | saltar a carpetas frecuentes (zoxide) |
 | `tun0`, `myip`, `ports`, `serve` | red rápida |
 | `lg`, `lzd`, `top` | lazygit, lazydocker, btop |
+| `ff` | fastfetch con estado HTB |
 | `d`, `dc`, `dps`, `drootless`, `drootful` | docker |
 
 ---
