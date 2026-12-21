@@ -7,6 +7,8 @@
 
 **Idiomas:** Español · *¿Quieres traducirlo? → [docs/TRANSLATING.md](docs/TRANSLATING.md)*
 
+![Escritorio: Hyprland con Waybar (módulos HTB), fastfetch con estado HTB y yazi](assets/screenshot-desktop.png)
+
 Mi entorno de Kali Linux para estudiar ciberseguridad (Hack The Box): zsh + p10k + atuin,
 Hyprland (KooL Hyprland-Dots), Docker rootless para labs y TUIs (yazi, lazygit, lazydocker, btop).
 
