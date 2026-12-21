@@ -1,4 +1,11 @@
-# dotfiles-kali
+# kali-hyprland-dotfiles
+
+[![lint](https://github.com/3xp1o1t/kali-hyprland-dotfiles/actions/workflows/lint.yml/badge.svg)](https://github.com/3xp1o1t/kali-hyprland-dotfiles/actions/workflows/lint.yml)
+![license](https://img.shields.io/badge/license-MIT-blue)
+![kali](https://img.shields.io/badge/Kali-2026.4-557C94?logo=kalilinux&logoColor=white)
+![hyprland](https://img.shields.io/badge/Hyprland-0.57-58E1FF?logo=hyprland&logoColor=white)
+
+**Idiomas:** Español · *¿Quieres traducirlo? → [docs/TRANSLATING.md](docs/TRANSLATING.md)*
 
 Mi entorno de Kali Linux para estudiar ciberseguridad (Hack The Box): zsh + p10k + atuin,
 Hyprland (KooL Hyprland-Dots), Docker rootless para labs y TUIs (yazi, lazygit, lazydocker, btop).
@@ -138,6 +145,21 @@ Secretos o datos de clientes van en `~/.zshrc.local`, que nunca se sube.
 Cada terminal nueva abre tmux: se engancha a una sesión suelta si existe y, si no, crea una nueva.
 No se activa por SSH, en TTY, en VS Code ni con `NO_TMUX=1`. Para abrir una terminal sin tmux: `notmux`.
 
+**Atajos** (`prefix` = `Ctrl+b`):
+| Atajo | Acción |
+|---|---|
+| `prefix + \|` / `prefix + -` | dividir en vertical / en horizontal |
+| `prefix + h j k l` | redimensionar el panel (mantener para repetir) |
+| `prefix + m` | maximizar o restaurar el panel (zoom) |
+| `Ctrl + h j k l` | moverse entre paneles y splits de nvim (vim-tmux-navigator) |
+| `Ctrl + 1..5` | ir a la ventana 1..5 (empiezan en 1) |
+| `prefix + c` / `prefix + ,` | nueva ventana / renombrarla |
+| `prefix + d` | desengancharse (la sesión sigue viva; la próxima terminal la recupera) |
+| `prefix + Enter` | entrar en copy-mode (estilo vi) |
+| `v` / `r` / `y` (copy-mode) | empezar la selección / selección rectangular / copiar |
+| `prefix + p` | pegar el buffer de tmux |
+| `prefix + r` | recargar `~/.tmux.conf` |
+
 Tema **catppuccin mocha** (barra arriba). Plugins:
 | Atajo | Plugin | Qué hace |
 |---|---|---|
@@ -258,6 +280,13 @@ golang, remmina, flameshot. Edita `packages/apt-extra.txt`.
 - `kitty.conf` tiene `use_software_render yes`. En Hyprland con la iGPU Intel no hace falta; si kitty va lento, quítalo.
 - `kitty_start` llama a `~/.config/fastfetch/config.jsonc`, que KooL crea al instalar sus dots.
 - Los scripts de polybar/bspwm (`htb_status.sh`, etc.) se conservan para la sesión X11.
+
+---
+
+## Contribuir
+
+Issues y PRs bienvenidos: lee [`CONTRIBUTING.md`](CONTRIBUTING.md). Para fallos de seguridad,
+[`SECURITY.md`](SECURITY.md). Cambios en [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 

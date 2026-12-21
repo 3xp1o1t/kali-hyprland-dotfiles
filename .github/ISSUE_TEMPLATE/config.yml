@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🔒 Fallo de seguridad
+    url: https://github.com/3xp1o1t/kali-hyprland-dotfiles/security/advisories/new
+    about: Repórtalo en privado, no en un issue público.
+  - name: ❓ Dudas sobre Hyprland / KooL dots
+    url: https://github.com/LinuxBeginnings/Hyprland-Dots/wiki
+    about: Atajos, waybar, temas... la wiki de KooL lo explica.

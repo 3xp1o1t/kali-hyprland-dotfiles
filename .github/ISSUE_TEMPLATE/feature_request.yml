@@ -1,0 +1,19 @@
+name: ✨ Proponer una mejora
+description: Una herramienta, atajo, módulo o etapa nueva
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: ¿Qué propones?
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes:
+      label: ¿Para qué sirve? (p. ej. en HTB / labs)
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Ayuda
+      options:
+        - label: Me animo a hacer el PR

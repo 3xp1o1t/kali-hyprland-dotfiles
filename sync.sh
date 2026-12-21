@@ -13,7 +13,8 @@ source "$(dirname "$0")/scripts/lib.sh"
 # de KooL y al restaurar no se pisan plantillas nuevas con versiones viejas.
 HYPR="$HOME/.config/hypr"
 if [[ -d $HYPR/UserConfigs ]]; then
-  KVER="$(ls "$HYPR" | grep -m1 -E '^v[0-9]' || true)"
+  KVER=""
+  for _v in "$HYPR"/v[0-9]*; do [[ -e $_v ]] && { KVER="$(basename "$_v")"; break; }; done
   KCACHE="$HOME/.cache/dotfiles-kali/kool-${KVER:-unknown}"
   if [[ -n $KVER && ! -d $KCACHE/config ]]; then
     info "Descargando KooL Hyprland-Dots $KVER para comparar"

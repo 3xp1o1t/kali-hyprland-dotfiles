@@ -39,7 +39,7 @@ cp "$DOTS_DIR/presets/kali-preset.sh" "$HYPR_DIR/kali-preset.sh"
 sudo apt-get install -y libgirepository1.0-dev
 
 # Debe ejecutarse desde la raíz del repo (lo exige el propio instalador)
-cd "$HYPR_DIR"
+cd "$HYPR_DIR" || die "No puedo entrar en $HYPR_DIR"
 chmod +x install.sh
 ./install.sh --packages --preset kali-preset.sh "$@"
 

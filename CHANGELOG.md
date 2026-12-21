@@ -1,0 +1,14 @@
+# Changelog
+
+Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
+
+## [Sin publicar]
+### Añadido
+- tmux: `extended-keys` para que `Ctrl+1..5` funcionen en kitty; tabla completa de atajos en el README.
+- Guías de contribución y traducción, plantillas de issues/PR, SECURITY.md y CI con shellcheck.
+
+### Corregido
+- Avisos de shellcheck en `sync.sh`, `20-docker.sh`, `30-hyprland.sh` y `htb_target.sh`.
+
+## [1.0.0] - 2026-12-20
+- Versión inicial pública.

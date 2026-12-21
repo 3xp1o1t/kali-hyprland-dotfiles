@@ -1,0 +1,37 @@
+name: 🐛 Reportar un fallo
+description: Algo no funciona en la instalación o en el uso diario
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Gracias por reportar. **No pegues secretos** (tokens, IPs de clientes, archivos .ovpn)."
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Etapa
+      options: [snapshot, packages, tools, docker, sddm-theme, hyprland, dotfiles, hypr-post, extras, restore, uso diario / otra]
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: ¿Qué pasó y qué esperabas?
+    validations: { required: true }
+  - type: textarea
+    id: logs
+    attributes:
+      label: Salida / logs
+      description: Últimas líneas del error. Para la etapa hyprland, el final de `~/Debian-Hyprland/Install-Logs/01-Hyprland-Install-Scripts-*.log`.
+      render: shell
+  - type: textarea
+    id: env
+    attributes:
+      label: Entorno
+      description: Salida de estos comandos
+      value: |
+        grep -E '^(VERSION|PRETTY_NAME)=' /etc/os-release
+        uname -r
+        hyprctl version | head -1
+        lspci | grep -Ei 'vga|3d'
+        git -C ~/dotfiles-kali log -1 --format='%h %cs'
+      render: shell
+    validations: { required: true }

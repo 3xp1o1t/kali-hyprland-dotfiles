@@ -46,7 +46,8 @@ if [[ -z $SETUP ]]; then
   SETUP="$(dpkg -L docker.io 2>/dev/null | grep -m1 'dockerd-rootless-setuptool.sh$' || true)"
 fi
 [[ -n $SETUP ]] || die "No encontré dockerd-rootless-setuptool.sh (dpkg -L docker.io | grep rootless)"
-export PATH="$(dirname "$SETUP"):$PATH"
+SETUP_DIR="$(dirname "$SETUP")"
+export PATH="$SETUP_DIR:$PATH"
 
 export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
 if [[ -f $HOME/.config/systemd/user/docker.service ]]; then

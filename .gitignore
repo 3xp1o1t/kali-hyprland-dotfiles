@@ -16,3 +16,4 @@ packages/apt-manual-snapshot.txt
 # Backups automáticos de KooL
 hypr/UserConfigs/*.bak*
 hypr/UserScripts/*.bak*
+__pycache__/

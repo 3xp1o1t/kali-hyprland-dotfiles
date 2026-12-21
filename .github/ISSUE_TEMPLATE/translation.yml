@@ -1,0 +1,20 @@
+name: 🌐 Traducción
+description: Proponer o actualizar una traducción de la documentación
+labels: [i18n]
+body:
+  - type: input
+    id: lang
+    attributes:
+      label: Idioma (código ISO 639-1, p. ej. en, pt)
+    validations: { required: true }
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Tipo
+      options: [Traducción nueva, Actualizar una existente, Error en una traducción]
+    validations: { required: true }
+  - type: textarea
+    id: details
+    attributes:
+      label: Detalles
+      description: Ver docs/TRANSLATING.md
