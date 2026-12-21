@@ -1,0 +1,30 @@
+name: lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  shell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar zsh y shellcheck
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq zsh shellcheck
+      - name: Sintaxis bash
+        run: for f in install.sh sync.sh scripts/*.sh stow/htb/.config/bin/*.sh; do bash -n "$f"; done
+      - name: Sintaxis zsh
+        run: zsh -n stow/zsh/.zshrc stow/zsh/.config/zsh/*.zsh
+      - name: shellcheck
+        run: shellcheck -x -S warning install.sh sync.sh scripts/*.sh stow/htb/.config/bin/*.sh system/usr/local/bin/settarget system/usr/local/bin/screenshot system/usr/local/bin/kitty_start
+      - name: Python (generador de layout de waybar)
+        run: python3 -m py_compile scripts/htb-waybar-layout.py
+      - name: Buscar secretos obvios
+        run: |
+          if git grep -n -I -E 'BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_|glpat-|AKIA[0-9A-Z]{16}|xox[baprs]-' -- . ':!.github/workflows/lint.yml'; then
+            echo "::error::Posible secreto en el repo"; exit 1
+          fi
