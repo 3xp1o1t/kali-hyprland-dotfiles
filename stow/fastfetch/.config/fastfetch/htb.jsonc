@@ -1,13 +1,13 @@
-// fastfetch — dotfiles-kali (ff). Logo de Kali (chafa) + sistema + estado HTB.
-// El logo se genera en ~/.cache/dotfiles-kali/ a partir del de Kali (plymouth), coloreado
-// con el degradado de catppuccin; no se incluye en el repo. chafa funciona dentro de tmux.
+// fastfetch — dotfiles-kali (ff). Logo de Kali + sistema + estado HTB.
+// El logo es arte braille a color generado por kali-logo.py en ~/.cache/dotfiles-kali/
+// a partir del de Kali (plymouth); no se incluye en el repo. Al ser texto, se ve igual
+// dentro de tmux (chafa/kitty necesitan el tamaño en píxeles y tmux no lo pasa).
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
   "logo": {
-    "type": "chafa",
-    "source": "~/.cache/dotfiles-kali/kali-logo.png",
-    "width": 34,
-    "height": 17,
+    "type": "file-raw",
+    "source": "~/.cache/dotfiles-kali/kali-logo.ansi",
+    "width": 42,
     "padding": { "top": 2, "left": 1, "right": 3 }
   },
   "display": {

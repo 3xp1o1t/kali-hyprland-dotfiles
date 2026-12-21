@@ -31,17 +31,16 @@ fi
 # así 'drootful' / 'drootless' cambian de daemon sin tocar variables.
 
 # fastfetch con logo de Kali + estado HTB
-# Logo: el dragón de Kali del sistema (plymouth) coloreado con el degradado de catppuccin.
-# Se genera una vez en ~/.cache; si no hay imagen o ImageMagick, usa el logo ASCII de Kali.
+# Logo: el dragón de Kali del sistema (plymouth) como arte braille con el degradado de
+# catppuccin. Se genera una vez en ~/.cache; si no se puede, usa el logo ASCII de Kali.
+# Regenerar (p. ej. otro ancho): rm ~/.cache/dotfiles-kali/kali-logo.ansi
 _ff_logo() {
   local src=/usr/share/plymouth/themes/kali/kali-logo.png
-  local dst=$HOME/.cache/dotfiles-kali/kali-logo.png
+  local dst=$HOME/.cache/dotfiles-kali/kali-logo.ansi
   [[ -s $dst ]] && return 0
-  [[ -r $src ]] && command -v convert >/dev/null || return 1
+  [[ -r $src ]] || return 1
   mkdir -p ${dst:h}
-  local size=$(identify -format '%wx%h' $src 2>/dev/null) || return 1
-  convert -size $size gradient:'#89b4fa-#cba6f7' -colorspace sRGB \( $src -alpha extract \) \
-    -alpha off -compose CopyOpacity -composite PNG32:$dst 2>/dev/null
+  python3 -I ~/.config/fastfetch/kali-logo.py $src $dst 42 2>/dev/null && [[ -s $dst ]]
 }
 ff() {
   if _ff_logo; then
