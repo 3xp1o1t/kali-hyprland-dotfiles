@@ -17,3 +17,6 @@ packages/apt-manual-snapshot.txt
 hypr/UserConfigs/*.bak*
 hypr/UserScripts/*.bak*
 __pycache__/
+# Capturas: solo se suben las revisadas (assets/screenshot-*.png). El resto es borrador.
+assets/*
+!assets/screenshot-*.png
