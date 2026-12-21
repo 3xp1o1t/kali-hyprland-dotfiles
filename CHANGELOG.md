@@ -4,6 +4,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ## [Sin publicar]
 ### Añadido
+- tmux-sessionx en `prefix + S` (sesiones con fzf).
+
+### Cambiado
+- Cada terminal nueva abre una sesión de tmux nueva en lugar de engancharse a una suelta.
 - Captura del escritorio en el README.
 - fastfetch (`ff`): logo de Kali + sección HTB (VPN, target, Docker); se muestra al crear una sesión de tmux.
 - tmux: `extended-keys` para que `Ctrl+1..5` funcionen en kitty; tabla completa de atajos en el README.

@@ -3,20 +3,15 @@
 # Módulos propios en ~/.config/zsh/*.zsh (aliases, funciones, herramientas)
 
 # ---------------------------------------------------------------- tmux automático
-# Cada terminal nueva abre tmux: se reengancha a una sesión suelta (detached)
-# si existe; si no, crea una nueva. Al salir de tmux se cierra la terminal.
+# Cada terminal nueva abre una sesión NUEVA de tmux. Cerrar la ventana no mata la
+# sesión: queda suelta y puedes volver con  prefix + S  (sessionx/fzf),  prefix + s
+# o  ta . Al salir de tmux se cierra la terminal.
 # No se activa en: SSH, dentro de tmux, consolas TTY, terminales embebidas
-# (VS Code, IDEs) ni con NO_TMUX=1  ->  NO_TMUX=1 kitty  /  alias 'notmux'
+# (VS Code, IDEs) ni con NO_TMUX=1  ->  alias 'notmux'
 if [[ -o interactive && -z $TMUX && -z $NO_TMUX && -z $SSH_CONNECTION \
       && $TERM != linux && -z $VSCODE_INJECTION && -z $INSIDE_EMACS \
       && $TERM_PROGRAM != vscode ]] && command -v tmux >/dev/null; then
-  _detached=$(tmux list-sessions -F '#{session_name} #{session_attached}' 2>/dev/null \
-              | awk '$2 == 0 {print $1; exit}')
-  if [[ -n $_detached ]]; then
-    exec tmux attach-session -t "$_detached"
-  else
-    exec tmux new-session
-  fi
+  exec tmux new-session
 fi
 
 # Fix Java en WMs tiling (Burp, Ghidra, etc.)

@@ -144,7 +144,8 @@ Secretos o datos de clientes van en `~/.zshrc.local`, que nunca se sube.
 | `SUPER+D` | lanzador rofi (KooL) |
 
 ### tmux automático
-Cada terminal nueva abre tmux: se engancha a una sesión suelta si existe y, si no, crea una nueva.
+Cada terminal nueva abre una **sesión nueva** de tmux. Cerrar la ventana no mata la sesión: queda suelta
+y vuelves a ella con `prefix + S` (selector con fzf), `prefix + s` o `ta`.
 No se activa por SSH, en TTY, en VS Code ni con `NO_TMUX=1`. Para abrir una terminal sin tmux: `notmux`.
 
 **Atajos** (`prefix` = `Ctrl+b`):
@@ -156,7 +157,10 @@ No se activa por SSH, en TTY, en VS Code ni con `NO_TMUX=1`. Para abrir una term
 | `Ctrl + h j k l` | moverse entre paneles y splits de nvim (vim-tmux-navigator) |
 | `Ctrl + 1..5` | ir a la ventana 1..5 (empiezan en 1) |
 | `prefix + c` / `prefix + ,` | nueva ventana / renombrarla |
-| `prefix + d` | desengancharse (la sesión sigue viva; la próxima terminal la recupera) |
+| `prefix + S` | **selector de sesiones con fzf** (tmux-sessionx): `Enter` ir · escribe un nombre nuevo + `Enter` para crearla · `Alt+Backspace` matar · `Ctrl+r` renombrar · `Ctrl+w` ver ventanas · `Ctrl+e` crear desde una carpeta |
+| `prefix + s` / `prefix + $` | lista nativa de sesiones / renombrar la sesión actual |
+| `prefix + d` | desengancharse (la sesión sigue viva en segundo plano) |
+| `tmux kill-session` | matar la sesión actual (`exit` en el último panel también) |
 | `prefix + Enter` | entrar en copy-mode (estilo vi) |
 | `v` / `r` / `y` (copy-mode) | empezar la selección / selección rectangular / copiar |
 | `prefix + p` | pegar el buffer de tmux |
@@ -170,7 +174,8 @@ Tema **catppuccin mocha** (barra arriba). Plugins:
 | `prefix + Alt+P` | tmux-logging | guarda todo el historial del panel |
 | `prefix + Alt+p` | tmux-logging | captura de lo visible |
 | `y` en copy-mode | tmux-yank | copia al portapapeles (wl-copy / xclip) |
-| automático | resurrect + continuum | guarda las sesiones cada 15 min y las restaura |
+| automático · `prefix + Ctrl+s` / `Ctrl+r` | resurrect + continuum | guarda las sesiones cada 15 min y las restaura al arrancar tmux (tras reiniciar) |
+| `prefix + S` | tmux-sessionx | gestor de sesiones con fzf, vista previa y zoxide |
 
 Cambiar el sabor del tema: `@catppuccin_flavor` en `~/.tmux.conf` (latte, frappe, macchiato, mocha).
 Gestionar plugins: `prefix + I` instala, `prefix + U` actualiza y `prefix + Alt+u` borra los que quitaste.
