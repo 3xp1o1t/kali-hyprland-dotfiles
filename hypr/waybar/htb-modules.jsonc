@@ -1,0 +1,17 @@
+// Módulos HTB para Waybar (dotfiles-kali).
+// 60-hypr-overrides.sh los inserta en ~/.config/hypr/waybar/UserModules.
+// Para verlos, añade "custom/htb-vpn" y "custom/htb-target" a modules-left/right
+// de tu layout (SUPER+ALT+B elige layout; el archivo activo es ~/.config/hypr/waybar/config).
+"custom/htb-vpn": {
+  "exec": "~/.config/bin/waybar-htb-vpn.sh",
+  "return-type": "json",
+  "interval": 5,
+  "on-click": "~/.config/bin/waybar-htb-vpn.sh --copy"
+},
+"custom/htb-target": {
+  "exec": "~/.config/bin/waybar-htb-target.sh",
+  "return-type": "json",
+  "interval": 10,
+  "signal": 8,
+  "on-click": "~/.config/bin/waybar-htb-target.sh --copy"
+}

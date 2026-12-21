@@ -1,0 +1,12 @@
+# Extras útiles para HTB / labs. Instala con: ./install.sh extras
+# Comenta lo que no quieras.
+seclists
+feroxbuster
+ffuf
+gobuster
+rlwrap
+pipx
+python3-venv
+golang-go
+remmina
+flameshot

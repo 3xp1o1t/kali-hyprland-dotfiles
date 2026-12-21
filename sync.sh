@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Guarda en el repo lo que NO está enlazado con stow:
+#   - ~/.config/hypr/UserConfigs y UserScripts (tus ajustes de Hyprland)
+#   - ~/.config/hypr/waybar/UserModules
+#   - /usr/local/bin/{settarget,screenshot,kitty_start,whichSystem.py}
+#   - lista de paquetes instalados a mano (referencia)
+# Lo que está en stow/ ya son symlinks: se guarda solo al editar.
+# Uso: ./sync.sh [--commit]
+source "$(dirname "$0")/scripts/lib.sh"
+
+# Solo se guardan los archivos que TÚ cambiaste respecto a la versión instalada de KooL
+# (se descarga una vez a ~/.cache para comparar). Así el repo no lleva ~190 plantillas
+# de KooL y al restaurar no se pisan plantillas nuevas con versiones viejas.
+HYPR="$HOME/.config/hypr"
+if [[ -d $HYPR/UserConfigs ]]; then
+  KVER="$(ls "$HYPR" | grep -m1 -E '^v[0-9]' || true)"
+  KCACHE="$HOME/.cache/dotfiles-kali/kool-${KVER:-unknown}"
+  if [[ -n $KVER && ! -d $KCACHE/config ]]; then
+    info "Descargando KooL Hyprland-Dots $KVER para comparar"
+    rm -rf "$KCACHE"; git init -q "$KCACHE"
+    git -C "$KCACHE" fetch -q --depth 1 https://github.com/LinuxBeginnings/Hyprland-Dots.git \
+      "refs/tags/Hyprland-Dots-$KVER" && git -C "$KCACHE" checkout -q FETCH_HEAD \
+      || { warn "No pude descargar KooL $KVER; no se sincronizan UserConfigs"; rm -rf "$KCACHE"; }
+  fi
+  if [[ -d $KCACHE/config ]]; then
+    for d in UserConfigs UserScripts; do
+      rm -rf "$DOTS_DIR/hypr/$d"; mkdir -p "$DOTS_DIR/hypr/$d"
+      ( cd "$HYPR/$d" && find . -type f ! -name '*.bak*' ! -name '.*' \
+          ! -path './kitty-themes/01-Wallust.conf' -printf '%P\n' ) | while IFS= read -r rel; do
+        if ! cmp -s "$HYPR/$d/$rel" "$KCACHE/config/hypr/$d/$rel"; then
+          mkdir -p "$DOTS_DIR/hypr/$d/$(dirname "$rel")"
+          cp -a "$HYPR/$d/$rel" "$DOTS_DIR/hypr/$d/$rel"
+          echo "    hypr/$d/$rel"
+        fi
+      done
+    done
+    ok "hypr UserConfigs/UserScripts (solo cambios vs KooL $KVER)"
+  fi
+fi
+WB="$HYPR/waybar"; [[ -d $WB ]] || WB="$HOME/.config/waybar"
+[[ -f $WB/UserModules ]] && cp "$WB/UserModules" "$DOTS_DIR/hypr/waybar/UserModules" && ok "waybar UserModules"
+
+for f in "$DOTS_DIR"/system/usr/local/bin/*; do
+  src="/usr/local/bin/$(basename "$f")"
+  [[ -f $src ]] && ! cmp -s "$src" "$f" && cp "$src" "$f" && ok "$(basename "$f")"
+done
+
+apt-mark showmanual | sort > "$DOTS_DIR/packages/apt-manual-snapshot.txt"
+ok "packages/apt-manual-snapshot.txt (referencia, no se instala automáticamente)"
+
+# Aviso si se cuelan secretos
+if git -C "$DOTS_DIR" grep -nIE '(api[_-]?key|token|password|secret)\s*[:=]\s*\S{8,}' -- . ':!README.md' 2>/dev/null; then
+  warn "Posibles secretos detectados arriba. Revisa antes de hacer push."
+fi
+
+git -C "$DOTS_DIR" status --short
+if [[ ${1:-} == --commit ]]; then
+  git -C "$DOTS_DIR" add -A
+  git -C "$DOTS_DIR" commit -m "sync: $(date +%F_%H%M)" && ok "Commit creado (haz git push cuando quieras)"
+fi

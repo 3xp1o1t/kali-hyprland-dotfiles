@@ -1,0 +1,11 @@
+# lazygit — dotfiles-kali
+gui:
+  nerdFontsVersion: "3"
+  showIcons: true
+  border: rounded
+git:
+  pagers:
+    - pager: delta --dark --paging=never --line-numbers
+  autoFetch: true
+os:
+  editPreset: nvim

@@ -1,0 +1,45 @@
+# Paquetes base (uno por línea, # = comentario). 10-packages.sh los instala.
+# --- shell / prompt
+zsh
+zsh-autosuggestions
+zsh-syntax-highlighting
+zsh-sudo
+lsd
+bat
+fzf
+zoxide
+tmux
+ansifilter      # tmux-logging: logs sin códigos de color
+neovim
+stow
+git
+curl
+wget
+unzip
+jq
+# --- TUIs pedidas
+btop
+lazygit
+# --- utilidades modernas
+fd-find
+ripgrep
+git-delta
+tealdeer
+duf
+ncdu
+fastfetch
+glow
+# --- portapapeles (X11 y Wayland)
+xclip
+wl-clipboard
+# --- para las funciones rmk / screenshot
+scrub
+scrot
+libnotify-bin
+# --- yazi: previews (imágenes, pdf, video, archivos)
+ffmpegthumbnailer
+poppler-utils
+p7zip-full
+imagemagick
+# --- backups
+timeshift

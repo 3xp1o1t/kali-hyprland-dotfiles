@@ -1,0 +1,18 @@
+logs/
+*.bak-*
+# nunca subir: claves de atuin, ssh, historiales, estado local
+.config/atuin/key
+**/.zsh_history
+**/.ssh/
+stow/htb/.config/bin/target
+stow/nvim/.config/nvim/lazy-lock.json.bak
+
+# Wallpapers: arte de terceros (licencia desconocida). Pon los tuyos aquí; se copian
+# a ~/Pictures/wallpapers en la etapa 'dotfiles' pero no se suben al repo.
+wallpapers/*
+!wallpapers/README.md
+# Lista de paquetes de esta máquina (sync.sh): útil localmente, no para el repo público
+packages/apt-manual-snapshot.txt
+# Backups automáticos de KooL
+hypr/UserConfigs/*.bak*
+hypr/UserScripts/*.bak*

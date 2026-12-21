@@ -1,0 +1,24 @@
+//* ---- 💫 https://github.com/LinuxBeginnings 💫 ---- *//
+/* Waybar Modules Extras */
+
+/* This is where you can add Extra Modules you wish. copy.sh will try to restore*/
+/* this file along with the unique configs and styles. */
+/* IMPORTANT, be mindful with , or ". else waybar will not start */
+
+{
+"custom/htb-vpn": {
+  "exec": "~/.config/bin/waybar-htb-vpn.sh",
+  "return-type": "json",
+  "interval": 5,
+  "on-click": "~/.config/bin/waybar-htb-vpn.sh --copy"
+},
+"custom/htb-target": {
+  "exec": "~/.config/bin/waybar-htb-target.sh",
+  "return-type": "json",
+  "interval": 10,
+  "signal": 8,
+  "on-click": "~/.config/bin/waybar-htb-target.sh --copy"
+}
+
+
+}
