@@ -16,6 +16,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 - Guías de contribución y traducción, plantillas de issues/PR, SECURITY.md y CI con shellcheck.
 
 ### Corregido
+- `kitty.conf` se guardaba con la ruta absoluta del home que escribe el selector de temas de KooL; `sync.sh` la cambia por `~` y avisa de otras rutas del home, y el CI falla si aparece alguna.
 - `config.rasi` de rofi acumulaba líneas `@theme` porque el selector de KooL no las comenta; al activar el tema se comentan.
 - Aviso de powerlevel10k "Console output during zsh initialization" al abrir tmux: fastfetch ahora corre antes del instant prompt.
 - `settarget` nunca escribía el bloque en `/etc/hosts` (`[[ -s /dev/stdin ]]` es falso en tuberías) y `clear` leía y truncaba `/etc/hosts` a la vez, con riesgo de vaciarlo.

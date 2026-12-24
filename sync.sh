@@ -36,6 +36,9 @@ if [[ -d $HYPR/UserConfigs ]]; then
         fi
       done
     done
+    # El selector de temas de kitty de KooL escribe el include con la ruta absoluta
+    # (/home/<usuario>/...): se guarda con ~ (kitty lo expande) para no publicar el usuario
+    [[ -f $DOTS_DIR/hypr/UserConfigs/kitty.conf ]] && sed -i "s|^include $HOME/|include ~/|" "$DOTS_DIR/hypr/UserConfigs/kitty.conf"
     ok "hypr UserConfigs/UserScripts (solo cambios vs KooL $KVER)"
   fi
 fi
@@ -62,6 +65,11 @@ done
 
 apt-mark showmanual | sort > "$DOTS_DIR/packages/apt-manual-snapshot.txt"
 ok "packages/apt-manual-snapshot.txt (referencia, no se instala automáticamente)"
+
+# Aviso si se cuelan rutas de tu home (revelan el usuario y no sirven en otra máquina)
+if git -C "$DOTS_DIR" grep -nIF "$HOME/" -- . ':!packages/apt-manual-snapshot.txt' 2>/dev/null; then
+  warn "Rutas absolutas de tu home arriba: cámbialas por ~ o \$HOME antes de hacer push."
+fi
 
 # Aviso si se cuelan secretos
 if git -C "$DOTS_DIR" grep -nIE '(api[_-]?key|token|password|secret)\s*[:=]\s*\S{8,}' -- . ':!README.md' 2>/dev/null; then

@@ -28,3 +28,9 @@ jobs:
           if git grep -n -I -E 'BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_|glpat-|AKIA[0-9A-Z]{16}|xox[baprs]-' -- . ':!.github/workflows/lint.yml'; then
             echo "::error::Posible secreto en el repo"; exit 1
           fi
+      - name: Buscar rutas absolutas de un home
+        run: |
+          # /home/<usuario>/ revela el usuario de quien hizo el commit y no funciona en otra máquina
+          if git grep -n -I -E '/home/[a-z_][a-z0-9_-]*/' -- . ':!.github/workflows/lint.yml' ':!CHANGELOG.md'; then
+            echo "::error::Ruta absoluta de un home: usa ~ o \$HOME"; exit 1
+          fi
