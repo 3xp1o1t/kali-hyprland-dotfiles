@@ -3,6 +3,9 @@
 #  1. Restaura tus UserConfigs/UserScripts guardados con sync.sh (si hay)
 #  2. Añade los keybinds de yazi/lazydocker/lazygit/btop (idempotente)
 #  3. Añade los módulos HTB a ~/.config/hypr/waybar/UserModules (idempotente)
+#  4. Crea el layout de Waybar TOP-HTB-Kali y lo activa salvo HTB_SET_LAYOUT=0
+#  5. Instala el tema Cyberpunk-Neon (estilo de Waybar + preset de animaciones) y lo
+#     activa en Waybar salvo HTB_SET_STYLE=0. Los bordes/blur van en UserConfigs (paso 1).
 source "$(dirname "$0")/lib.sh"
 require_not_root
 
@@ -67,6 +70,20 @@ fi
 if [[ -f $LAYOUT && ${HTB_SET_LAYOUT:-1} == 1 ]]; then
   ln -sfn "$LAYOUT" "$WB/config"
   ok "Waybar usa TOP-HTB-Kali (cámbialo con SUPER+ALT+B)"
+fi
+
+# 5. Tema Cyberpunk-Neon: archivos propios en las carpetas que leen los menús de KooL
+#    (SUPER+CTRL+B estilos de Waybar, SUPER+SHIFT+A animaciones)
+if [[ -d $WB/style ]]; then
+  cp -a "$DOTS_DIR"/hypr/waybar/style/*.css "$WB/style/"
+  if [[ ${HTB_SET_STYLE:-1} == 1 ]]; then
+    ln -sfn "$WB/style/Cyberpunk-Neon.css" "$WB/style.css"
+    ok "Waybar usa el estilo Cyberpunk-Neon (cámbialo con SUPER+CTRL+B)"
+  fi
+fi
+if [[ -d $HYPR/animations ]]; then
+  cp -a "$DOTS_DIR"/hypr/animations/*.lua "$HYPR/animations/"
+  ok "Preset de animaciones Cyberpunk disponible (SUPER+SHIFT+A)"
 fi
 
 if have hyprctl && [[ -n ${HYPRLAND_INSTANCE_SIGNATURE:-} ]]; then

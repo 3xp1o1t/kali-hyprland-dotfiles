@@ -4,6 +4,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ## [Sin publicar]
 ### Añadido
+- Tema Cyberpunk-Neon: estilo de Waybar con esquinas cortadas, bordes de neón con degradado giratorio y esquinas a 45° en las ventanas, preset de animaciones, blur de Waybar y tema de kitty opcional.
 - tmux-sessionx en `prefix + S` (sesiones con fzf).
 
 ### Cambiado

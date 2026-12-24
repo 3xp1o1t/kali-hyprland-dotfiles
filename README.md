@@ -42,7 +42,7 @@ Repo revisado: [LinuxBeginnings/Debian-Hyprland](https://github.com/LinuxBeginni
 | Por defecto **compila todo Hyprland desde fuente** (~30 componentes). En Kali rolling las librerías cambian a menudo y un build propio se rompe tras un `full-upgrade`. | Kali ya trae **Hyprland 0.57.2** empaquetado, la misma versión que compila el repo. Uso `--packages`: se actualiza con `apt` y no hay que recompilar. |
 | El módulo `zsh` **reemplaza tu `~/.zshrc`** por uno de oh-my-zsh. | `zsh="OFF"` en el preset. |
 | El módulo `sddm` reconfigura el login. Kali ya usa SDDM. | `sddm="OFF"`: Hyprland aparece como sesión nueva y KDE se queda como respaldo. |
-| `sddm_theme` instala `simple-sddm-2`, un fork de sddm-astronaut, y pisaría el tema que ya tengo. | `sddm_theme="OFF"`: el tema lo gestiona la etapa `sddm-theme` (sección 5). |
+| `sddm_theme` instala `simple-sddm-2`, un fork de sddm-astronaut, y pisaría el tema que ya tengo. | `sddm_theme="OFF"`: el tema lo gestiona la etapa `sddm-theme` (sección 6). |
 | Modifica las fuentes APT: activa `deb-src` y, si faltan `non-free`, añade repos de **Debian** con el codename `kali-rolling`, lo que rompería apt. | Tu `sources.list` ya tiene `non-free non-free-firmware`, así que ese overlay no se crea. Solo descomenta el `deb-src` de Kali, que es inofensivo. |
 | La compilación de `nwg-dock-hyprland` falla en Kali (`Package 'gobject-introspection-1.0' not found`) y aborta todo `01-hypr-pkgs.sh`: quedan instalados los paquetes de Hyprland, pero no waybar, quickshell ni los dots. | `30-hyprland.sh` instala antes `libgirepository1.0-dev`. Si te pasó, vuelve a ejecutar `./install.sh hyprland`: el instalador se salta lo que ya está instalado. |
 | Añade el repo APT de Noctalia (`/etc/apt/sources.list.d/noctalia-unstable.sources`, clave `/usr/share/keyrings/nickh-archive-keyring.gpg`) para instalar `luciole` (gestor de archivos) y `noctalia`. | Lo dejo porque es parte del instalador, que lo volvería a añadir en cada ejecución. Para quitarlo: borra esos dos archivos y ejecuta `sudo apt remove luciole noctalia noctalia-data fonts-noctalia-tabler`. |
@@ -201,7 +201,30 @@ Se ejecuta antes del instant prompt de powerlevel10k para no provocar su aviso d
 
 ---
 
-## 5. Tema de login (SDDM): sddm-astronaut-theme
+## 5. Tema Cyberpunk-Neon (Waybar, ventanas y animaciones)
+
+Tema propio con estética cyberpunk: esquinas cortadas a 45°, filos de neón y la paleta
+violeta/cian a juego con catppuccin mocha (tmux y fastfetch). Se instala con `hypr-post`.
+
+| Capa | Archivo | Qué hace | Cambiar / volver |
+|---|---|---|---|
+| Waybar | `~/.config/hypr/waybar/style/Cyberpunk-Neon.css` | tres paneles con esquinas cortadas (filo cian arriba, violeta abajo), workspace activo en degradado, reloj en Orbitron, VPN cian/rosa y target amarillo según estado | `SUPER+CTRL+B` |
+| Ventanas | `UserConfigs/user_decorations.lua` | borde de 2 px con degradado cian→violeta→rosa que gira, esquinas cortadas (`rounding_power = 1.0`), halo violeta, blur con vibrancia | `local THEME = "wallust"` vuelve al de KooL |
+| Animaciones | `~/.config/hypr/animations/Cyberpunk.lua` (copiado a `user_animations.lua`) | ventanas con *popin* y rebote leve, escritorios con *slidefade*, giro del borde en bucle | `SUPER+SHIFT+A` |
+| Blur de Waybar | `UserConfigs/user_layer_rules.lua` | difumina el fondo de los paneles (no los huecos) | borrar el bloque `dotfiles-kali` |
+| kitty (opcional) | `UserConfigs/kitty-themes/Cyberpunk-Neon.conf` | colores de la terminal con la misma paleta | `SUPER+CTRL+K` |
+
+Ajustes rápidos en `user_decorations.lua`: `rounding` es el tamaño del corte (18 por defecto),
+`shadow.range` el tamaño del halo y `border_size` el grosor del borde. La velocidad de giro del
+borde está en `animations/Cyberpunk.lua` (`borderangle`, más alto = más lento).
+
+> **Cómo se cortan las esquinas en Waybar:** GTK3 no soporta `clip-path`, así que cada panel es
+> un degradado a 135° con los extremos transparentes. Por eso los paneles no usan `border`
+> ni `box-shadow`: asomarían rectangulares por las esquinas.
+
+Para instalar sin activar el estilo de Waybar: `HTB_SET_STYLE=0 ./install.sh hypr-post`.
+
+## 6. Tema de login (SDDM): sddm-astronaut-theme
 
 Tema: [Keyitdev/sddm-astronaut-theme](https://github.com/Keyitdev/sddm-astronaut-theme#detailed-previews)
 (capturas de todas las variantes en ese enlace). Lo instalé a mano el 2026-12-20 con su `setup.sh`;
@@ -246,7 +269,7 @@ legible (`SDDM_SESSION_COLOR=#rrggbb` para cambiarlo). Ese archivo se carga enci
 
 ---
 
-## 6. Docker para laboratorios
+## 7. Docker para laboratorios
 
 - **Rootless por defecto** (`docker context use rootless`): el daemon corre como tu usuario, así que
   un escape del contenedor no da root en el host. Viene bien para levantar máquinas vulnerables.
@@ -263,7 +286,7 @@ legible (`SDDM_SESSION_COLOR=#rrggbb` para cambiarlo). Ese archivo se carga enci
 
 ---
 
-## 7. Qué instala
+## 8. Qué instala
 
 **Base (`packages/apt-base.txt`)**: zsh + plugins, lsd, bat, fzf, zoxide, tmux (+tpm), neovim, stow,
 btop, lazygit, fd, ripgrep, git-delta (pager de lazygit), tealdeer (`tldr`), duf, ncdu, fastfetch,
@@ -279,7 +302,7 @@ golang, remmina, flameshot. Edita `packages/apt-extra.txt`.
 
 ---
 
-## 8. Notas de migración (desde mi config anterior)
+## 9. Notas de migración (desde mi config anterior)
 
 - `.zshrc` dividido en módulos `~/.config/zsh/*.zsh`.
 - **PATH**: antes se sobrescribía entero (incluía `/root/.local/bin` y perdía `~/.local/bin`). Ahora se añade sin duplicados.

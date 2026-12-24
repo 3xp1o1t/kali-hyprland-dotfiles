@@ -1,0 +1,216 @@
+/* ==========================================================================
+   Cyberpunk-Neon — estilo de Waybar de dotfiles-kali (MIT)
+   Paneles con esquinas cortadas a 45° y filos de neón, paleta violeta/cian
+   a juego con el fondo y con catppuccin mocha (tmux, fastfetch).
+
+   GTK3 no soporta clip-path: el "corte" se dibuja con un degradado a 135°
+   cuyos extremos son transparentes. Los bordes rectangulares (border,
+   box-shadow) se evitan a propósito porque asomarían por las esquinas.
+
+   Elegirlo / volver a otro estilo: SUPER+CTRL+B
+   ========================================================================== */
+
+/* ---- Paleta ------------------------------------------------------------- */
+@define-color panel      rgba(12, 8, 26, 0.84);   /* fondo de los paneles   */
+@define-color panel-hi   rgba(28, 18, 56, 0.92);  /* hover / tooltip        */
+@define-color violet     #b967ff;                 /* neón principal         */
+@define-color cyan       #05d9e8;                 /* neón secundario        */
+@define-color pink       #ff2a6d;                 /* alertas                */
+@define-color yellow     #f9f002;                 /* target fijado          */
+@define-color text       #e4dcff;
+@define-color dim        #7a6f99;
+@define-color ink        #0b0716;                 /* texto sobre neón       */
+
+* {
+  font-family: "JetBrainsMono Nerd Font";
+  font-weight: bold;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+  font-feature-settings: '"zero", "ss01", "ss02", "ss03", "ss04", "ss05", "cv31"';
+}
+
+window#waybar {
+  background: transparent;
+  color: @text;
+  /* Waybar v14+ ignora tamaños en %: escala la barra aquí */
+  font-size: 14px;
+}
+
+window#waybar.hidden { opacity: 0.4; }
+
+/* ---- Paneles: corte arriba-izquierda (filo cian) y abajo-derecha (violeta)
+   Los cortes miden 9px por el degradado (≈13px de cateto). ---------------- */
+.modules-left,
+.modules-center,
+.modules-right {
+  padding: 1px 16px;
+  background-color: transparent;
+  background-image: linear-gradient(135deg,
+      transparent 7px,
+      @cyan 7.6px, @cyan 9px,
+      @panel 9.6px,
+      @panel calc(100% - 9.6px),
+      @violet calc(100% - 9px), @violet calc(100% - 7.6px),
+      transparent calc(100% - 7px));
+}
+
+/* línea fina de "escaneo" en la base del panel central; el margen separa los
+   tres paneles para que se lean como módulos de un HUD */
+.modules-center {
+  margin: 0 12px;
+  background-image:
+    linear-gradient(to right, transparent 14px, alpha(@violet, 0.55) 14px,
+                    alpha(@cyan, 0.55) calc(100% - 14px), transparent calc(100% - 14px)),
+    linear-gradient(135deg,
+      transparent 7px,
+      @cyan 7.6px, @cyan 9px,
+      @panel 9.6px,
+      @panel calc(100% - 9.6px),
+      @violet calc(100% - 9px), @violet calc(100% - 7.6px),
+      transparent calc(100% - 7px));
+  background-size: 100% 1px, 100% 100%;
+  background-position: left bottom, left top;
+  background-repeat: no-repeat;
+}
+
+/* ---- Módulos (todos) ---------------------------------------------------- */
+#backlight, #battery, #bluetooth, #clock, #cpu, #disk, #idle_inhibitor,
+#keyboard-state, #memory, #submap, #mode, #mpris, #network,
+#power-profiles-daemon, #pulseaudio, #taskbar, #temperature, #tray, #window,
+#wireplumber, #workspaces,
+#custom-backlight, #custom-browser, #custom-cava_mviz, #custom-cycle_wall,
+#custom-dot_update, #custom-file_manager, #custom-hint, #custom-hypridle,
+#custom-hypr_layout, #custom-hyprpicker, #custom-keybinds, #custom-keyboard,
+#custom-light_dark, #custom-lock, #custom-menu, #custom-nightlight,
+#custom-playerctl, #custom-power, #custom-power_vertical, #custom-quit,
+#custom-reboot, #custom-settings, #custom-spotify, #custom-swaync, #custom-tty,
+#custom-updater, #custom-weather, #custom-weather2,
+#custom-htb-vpn, #custom-htb-target {
+  padding: 3px 6px;
+  color: @text;
+  background: transparent;
+}
+
+#custom-separator {
+  color: alpha(@violet, 0.55);
+  padding: 0 2px;
+}
+
+/* ---- Workspaces: chips cortados ---------------------------------------- */
+#workspaces { padding: 0 4px; }
+
+#workspaces button,
+#taskbar button {
+  color: @dim;
+  padding: 0 7px;
+  margin: 3px 1px;
+  background: transparent;
+  box-shadow: none;
+  text-shadow: none;
+  transition: all 0.25s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+#workspaces button.active,
+#taskbar button.active {
+  color: @ink;
+  padding: 0 12px;
+  background-image: linear-gradient(135deg,
+      transparent 4px, @violet 4.6px,
+      @cyan calc(100% - 4.6px), transparent calc(100% - 4px));
+}
+
+#workspaces button:hover,
+#taskbar button:hover {
+  color: @text;
+  background-image: linear-gradient(135deg,
+      transparent 4px, alpha(@pink, 0.35) 4.6px,
+      alpha(@pink, 0.35) calc(100% - 4.6px), transparent calc(100% - 4px));
+}
+
+#workspaces button.urgent {
+  color: @ink;
+  background-image: linear-gradient(135deg,
+      transparent 4px, @pink 4.6px,
+      @pink calc(100% - 4.6px), transparent calc(100% - 4px));
+}
+
+/* ---- Reloj y ventana ----------------------------------------------------- */
+#clock {
+  font-family: "Orbitron", "JetBrainsMono Nerd Font";
+  letter-spacing: 1px;
+  color: @cyan;
+  text-shadow: 0 0 6px alpha(@cyan, 0.8);
+  padding: 3px 10px;
+}
+
+#window {
+  color: @dim;
+  padding-left: 8px;
+}
+window#waybar.empty #window { background: transparent; }
+
+#custom-hypr_layout,
+#custom-menu { color: @violet; text-shadow: 0 0 6px alpha(@violet, 0.8); }
+
+#custom-cava_mviz, #custom-playerctl { color: @violet; }
+#custom-weather2, #custom-weather { color: @text; }
+#custom-hint { color: @yellow; }
+
+/* ---- HTB ---------------------------------------------------------------- */
+#custom-htb-vpn.connected {
+  color: @cyan;
+  text-shadow: 0 0 7px alpha(@cyan, 0.9);
+}
+#custom-htb-vpn.disconnected {
+  color: @pink;
+  text-shadow: 0 0 6px alpha(@pink, 0.7);
+}
+#custom-htb-target.active {
+  color: @yellow;
+  text-shadow: 0 0 7px alpha(@yellow, 0.8);
+}
+#custom-htb-target.none { color: @dim; }
+
+/* ---- Indicadores ------------------------------------------------------- */
+#network.speed, #network { color: @cyan; }
+#temperature { color: @text; }
+#temperature.critical { color: @pink; animation: blink 1s steps(2) infinite alternate; }
+#pulseaudio.muted, #wireplumber.muted { color: @dim; }
+#idle_inhibitor.activated, #custom-hypridle.notactive { color: @yellow; }
+#custom-nightlight { color: @violet; }
+#custom-power { color: @pink; text-shadow: 0 0 6px alpha(@pink, 0.7); padding-right: 4px; }
+#battery.critical:not(.charging) { color: @pink; animation: blink 1s steps(2) infinite alternate; }
+
+@keyframes blink { to { color: @ink; } }
+
+/* ---- Tooltip y menús ---------------------------------------------------- */
+tooltip {
+  background-color: transparent;
+  background-image: linear-gradient(135deg,
+      transparent 7px, @cyan 7.6px, @cyan 9px, @panel-hi 9.6px,
+      @panel-hi calc(100% - 9.6px), @violet calc(100% - 9px),
+      @violet calc(100% - 7.6px), transparent calc(100% - 7px));
+  padding: 6px;
+}
+tooltip label { color: @text; padding: 2px 8px; }
+
+#tray menu {
+  background: @panel-hi;
+  color: @text;
+  border: 1px solid alpha(@violet, 0.6);
+}
+#tray menu menuitem:hover { background: alpha(@violet, 0.35); }
+#tray > .needs-attention { color: @pink; }
+
+/* ---- Sliders (audio/brillo) ------------------------------------------- */
+#backlight-slider slider, #pulseaudio-slider slider {
+  min-width: 0; min-height: 0; opacity: 0; background-image: none; box-shadow: none;
+}
+#backlight-slider trough, #pulseaudio-slider trough {
+  min-width: 80px; min-height: 6px; background-color: alpha(@violet, 0.2);
+}
+#backlight-slider highlight, #pulseaudio-slider highlight {
+  min-height: 6px;
+  background-image: linear-gradient(to right, @violet, @cyan);
+}

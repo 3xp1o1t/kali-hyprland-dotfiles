@@ -2,6 +2,7 @@
 # Guarda en el repo lo que NO está enlazado con stow:
 #   - ~/.config/hypr/UserConfigs y UserScripts (tus ajustes de Hyprland)
 #   - ~/.config/hypr/waybar/UserModules
+#   - el tema propio: waybar/style/Cyberpunk-Neon.css y animations/Cyberpunk.lua
 #   - /usr/local/bin/{settarget,screenshot,kitty_start,whichSystem.py}
 #   - lista de paquetes instalados a mano (referencia)
 # Lo que está en stow/ ya son symlinks: se guarda solo al editar.
@@ -40,6 +41,14 @@ if [[ -d $HYPR/UserConfigs ]]; then
 fi
 WB="$HYPR/waybar"; [[ -d $WB ]] || WB="$HOME/.config/waybar"
 [[ -f $WB/UserModules ]] && cp "$WB/UserModules" "$DOTS_DIR/hypr/waybar/UserModules" && ok "waybar UserModules"
+# Tema propio: solo los archivos que ya están en el repo (no los 54 estilos de KooL)
+for f in "$DOTS_DIR"/hypr/waybar/style/*.css "$DOTS_DIR"/hypr/animations/*.lua; do
+  case $f in
+    */style/*) src="$WB/style/$(basename "$f")" ;;
+    *) src="$HYPR/animations/$(basename "$f")" ;;
+  esac
+  [[ -f $src ]] && ! cmp -s "$src" "$f" && cp "$src" "$f" && ok "tema: $(basename "$f")"
+done
 
 for f in "$DOTS_DIR"/system/usr/local/bin/*; do
   src="/usr/local/bin/$(basename "$f")"
