@@ -4,8 +4,8 @@
 #  2. Añade los keybinds de yazi/lazydocker/lazygit/btop (idempotente)
 #  3. Añade los módulos HTB a ~/.config/hypr/waybar/UserModules (idempotente)
 #  4. Crea el layout de Waybar TOP-HTB-Kali y lo activa salvo HTB_SET_LAYOUT=0
-#  5. Instala el tema Cyberpunk-Neon (estilo de Waybar + preset de animaciones) y lo
-#     activa en Waybar salvo HTB_SET_STYLE=0. Los bordes/blur van en UserConfigs (paso 1).
+#  5. Instala el tema Cyberpunk-Neon (Waybar, rofi, swaync y preset de animaciones) y lo
+#     activa salvo HTB_SET_STYLE=0. Los bordes/blur de Hyprland van en UserConfigs (paso 1).
 source "$(dirname "$0")/lib.sh"
 require_not_root
 
@@ -84,6 +84,34 @@ fi
 if [[ -d $HYPR/animations ]]; then
   cp -a "$DOTS_DIR"/hypr/animations/*.lua "$HYPR/animations/"
   ok "Preset de animaciones Cyberpunk disponible (SUPER+SHIFT+A)"
+fi
+
+# rofi: en ~/.local/share/rofi/themes porque KooL reemplaza hypr/rofi/themes al actualizar.
+# El selector (SUPER+CTRL+R) lo lista y activa añadiendo un @theme al final de config.rasi;
+# aquí se hace lo mismo y se comentan los @theme anteriores (el selector no lo consigue).
+ROFI_THEMES="$HOME/.local/share/rofi/themes"
+mkdir -p "$ROFI_THEMES/cyberpunk-neon"
+cp -a "$DOTS_DIR/hypr/rofi/Cyberpunk-Neon.rasi" "$ROFI_THEMES/"
+cp -a "$DOTS_DIR"/hypr/rofi/cyberpunk-neon/*.png "$ROFI_THEMES/cyberpunk-neon/"
+ROFI_CFG="$HYPR/rofi/config.rasi"
+if [[ -f $ROFI_CFG && ${HTB_SET_STYLE:-1} == 1 ]]; then
+  if [[ "$(grep -E '^\s*@theme' "$ROFI_CFG" | tail -1)" != *Cyberpunk-Neon.rasi* ]]; then
+    cp -a "$ROFI_CFG" "$ROFI_CFG.bak-$(date +%F-%H%M%S)"
+    sed -i -E 's|^(\s*)@theme|\1//@theme|' "$ROFI_CFG"
+    # el ~ es literal a propósito: lo expande rofi
+    # shellcheck disable=SC2088
+    printf '@theme "~/.local/share/rofi/themes/Cyberpunk-Neon.rasi"\n' >> "$ROFI_CFG"
+  fi
+  ok "rofi usa el tema Cyberpunk-Neon (cámbialo con SUPER+CTRL+R)"
+fi
+
+# swaync: el estilo de KooL se conserva una vez en style-kool.css para poder volver
+SWAYNC="$HOME/.config/swaync"
+if [[ -d $SWAYNC && ${HTB_SET_STYLE:-1} == 1 ]]; then
+  [[ -f $SWAYNC/style.css && ! -f $SWAYNC/style-kool.css ]] && cp -a "$SWAYNC/style.css" "$SWAYNC/style-kool.css"
+  cp "$DOTS_DIR/hypr/swaync/style.css" "$SWAYNC/style.css"
+  if have swaync-client && pgrep -x swaync >/dev/null; then swaync-client -rs >/dev/null 2>&1 || true; fi
+  ok "Notificaciones (swaync) con el estilo Cyberpunk-Neon (original: $SWAYNC/style-kool.css)"
 fi
 
 if have hyprctl && [[ -n ${HYPRLAND_INSTANCE_SIGNATURE:-} ]]; then

@@ -57,4 +57,18 @@ apply_layer_rule({
   blur = true,
   ignore_alpha = 0.3,
 })
+-- swaync (notificaciones y centro de control): KooL usa ignore_alpha = 0, que también
+-- difumina lo casi transparente y tapa las esquinas cortadas del tema
+apply_layer_rule({
+  name = "dotfiles-kali-swaync-noti-blur",
+  match = { namespace = "swaync-notification-window" },
+  blur = true,
+  ignore_alpha = 0.3,
+})
+apply_layer_rule({
+  name = "dotfiles-kali-swaync-cc-blur",
+  match = { namespace = "swaync-control-center" },
+  blur = true,
+  ignore_alpha = 0.3,
+})
 -- <<< dotfiles-kali: blur detrás de Waybar <<<

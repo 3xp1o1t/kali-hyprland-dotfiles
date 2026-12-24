@@ -1,0 +1,141 @@
+/* ==========================================================================
+   Cyberpunk-Neon — tema de rofi de dotfiles-kali (MIT)
+   Misma estética que Waybar y las ventanas: esquinas cortadas a 45°, filos de
+   neón (cian → violeta → rosa) y fondo violeta casi negro.
+
+   rofi no puede recortar la ventana ni poner paradas en px en sus degradados
+   (y no acepta variables @color dentro de linear-gradient: van en hex),
+   así que el marco se arma con piezas alrededor de "mainbox":
+     cyber-top    = [esquina cortada PNG] + [línea cian→violeta / relleno]
+     cyber-bottom = [relleno / línea violeta→rosa] + [esquina cortada PNG]
+   Los menús de KooL solo cambian tamaños y los hijos de mainbox, así que el
+   marco funciona en todos (salvo la búsqueda web, que redefine la ventana).
+
+   Se instala en ~/.local/share/rofi/themes (KooL no lo pisa al actualizar).
+   Elegirlo / volver a otro: SUPER+CTRL+R
+   ========================================================================== */
+
+* {
+  panel:      #0c081aeb;
+  panel-hi:   #1c1238f2;
+  violet:     #b967ff;
+  violet-dim: #b967ffb3;
+  cyan:       #05d9e8;
+  pink:       #ff2a6d;
+  yellow:     #f9f002;
+  text:       #e4dcff;
+  dim:        #7a6f99;
+  ink:        #0b0716;
+
+  background-color: transparent;
+  text-color: @text;
+  font: "JetBrainsMono Nerd Font SemiBold 12";
+}
+
+/* ---- Marco --------------------------------------------------------------- */
+window {
+  width: 760px;
+  location: center;
+  anchor: center;
+  border: 0;
+  padding: 0;
+  spacing: 0;
+  orientation: vertical;
+  children: [ cyber-top, mainbox, cyber-bottom ];
+}
+
+cyber-top    { orientation: horizontal; spacing: 0; expand: false; children: [ cut-tl, cyber-top-r ]; }
+cyber-top-r  { orientation: vertical; spacing: 0; expand: true; children: [ top-line, top-fill ]; }
+cut-tl       { expand: false; padding: 10px; background-image: url("~/.local/share/rofi/themes/cyberpunk-neon/cut-tl.png", both); }
+top-line     { expand: false; padding: 1px; background-image: linear-gradient(to right, #05d9e8, #b967ff); }
+top-fill     { expand: false; padding: 9px; background-color: @panel; border: 0 2px 0 0; border-color: @violet-dim; }
+
+cyber-bottom { orientation: horizontal; spacing: 0; expand: false; children: [ cyber-bot-l, cut-br ]; }
+cyber-bot-l  { orientation: vertical; spacing: 0; expand: true; children: [ bot-fill, bot-line ]; }
+bot-fill     { expand: false; padding: 9px; background-color: @panel; border: 0 0 0 2px; border-color: @violet-dim; }
+bot-line     { expand: false; padding: 1px; background-image: linear-gradient(to right, #b967ff, #ff2a6d); }
+cut-br       { expand: false; padding: 10px; background-image: url("~/.local/share/rofi/themes/cyberpunk-neon/cut-br.png", both); }
+
+mainbox {
+  background-color: @panel;
+  border: 0 2px 0 2px;
+  border-color: @violet-dim;
+  padding: 2px 16px;
+  spacing: 12px;
+  children: [ inputbar, message, listview, mode-switcher ];
+}
+
+/* ---- Entrada ------------------------------------------------------------- */
+inputbar {
+  spacing: 10px;
+  padding: 0 0 8px 0;
+  border: 0 0 1px 0;
+  border-color: @violet-dim;
+  children: [ prompt, textbox-prompt-colon, entry, num-filtered-rows ];
+}
+prompt {
+  font: "Orbitron Bold 11";
+  padding: 4px 12px;
+  text-color: @ink;
+  background-image: linear-gradient(to right, #b967ff, #05d9e8);
+  vertical-align: 0.5;
+}
+textbox-prompt-colon {
+  str: "//";
+  text-color: @pink;
+  vertical-align: 0.5;
+  expand: false;
+}
+entry {
+  placeholder: "buscar…";
+  placeholder-color: @dim;
+  cursor: text;
+  text-color: @text;
+  vertical-align: 0.5;
+}
+num-filtered-rows { text-color: @dim; vertical-align: 0.5; }
+
+/* ---- Lista --------------------------------------------------------------- */
+listview {
+  lines: 8;
+  columns: 2;
+  spacing: 4px;
+  fixed-height: true;
+  dynamic: false;
+  scrollbar: false;
+  cycle: true;
+}
+element {
+  padding: 6px 10px;
+  spacing: 10px;
+  border: 0 0 0 3px;
+  border-color: transparent;
+  cursor: pointer;
+}
+element normal.normal, element alternate.normal { text-color: @text; }
+element normal.active, element alternate.active { text-color: @cyan; }
+element normal.urgent, element alternate.urgent { text-color: @pink; }
+element selected.normal {
+  border-color: @cyan;
+  background-image: linear-gradient(to right, #b967ff66, #05d9e800);
+  text-color: #ffffff;
+}
+element selected.active { border-color: @cyan; background-color: #05d9e833; text-color: @cyan; }
+element selected.urgent { border-color: @pink; background-color: #ff2a6d33; text-color: @pink; }
+element-icon { size: 1.6em; vertical-align: 0.5; background-color: transparent; text-color: inherit; }
+element-text { vertical-align: 0.5; background-color: transparent; text-color: inherit; highlight: bold #05d9e8; }
+
+/* ---- Mensaje y modos ---------------------------------------------------- */
+message { padding: 4px 0; }
+textbox { text-color: @text; background-color: transparent; }
+error-message { background-color: @panel-hi; padding: 12px; border: 2px; border-color: @pink; }
+
+mode-switcher { spacing: 8px; }
+button {
+  padding: 4px 10px;
+  text-color: @dim;
+  border: 0 0 2px 0;
+  border-color: transparent;
+  cursor: pointer;
+}
+button selected { text-color: @cyan; border-color: @cyan; }

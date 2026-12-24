@@ -2,7 +2,7 @@
 # Guarda en el repo lo que NO está enlazado con stow:
 #   - ~/.config/hypr/UserConfigs y UserScripts (tus ajustes de Hyprland)
 #   - ~/.config/hypr/waybar/UserModules
-#   - el tema propio: waybar/style/Cyberpunk-Neon.css y animations/Cyberpunk.lua
+#   - el tema propio: estilo de Waybar, preset de animaciones, tema de rofi y estilo de swaync
 #   - /usr/local/bin/{settarget,screenshot,kitty_start,whichSystem.py}
 #   - lista de paquetes instalados a mano (referencia)
 # Lo que está en stow/ ya son symlinks: se guarda solo al editar.
@@ -49,6 +49,11 @@ for f in "$DOTS_DIR"/hypr/waybar/style/*.css "$DOTS_DIR"/hypr/animations/*.lua; 
   esac
   [[ -f $src ]] && ! cmp -s "$src" "$f" && cp "$src" "$f" && ok "tema: $(basename "$f")"
 done
+src="$HOME/.local/share/rofi/themes/Cyberpunk-Neon.rasi"; f="$DOTS_DIR/hypr/rofi/Cyberpunk-Neon.rasi"
+[[ -f $src ]] && ! cmp -s "$src" "$f" && cp "$src" "$f" && ok "tema: rofi Cyberpunk-Neon.rasi"
+# swaync: solo si el estilo activo es el del tema (si volviste al de KooL no se guarda)
+src="$HOME/.config/swaync/style.css"; f="$DOTS_DIR/hypr/swaync/style.css"
+grep -qs 'Cyberpunk-Neon' "$src" && ! cmp -s "$src" "$f" && cp "$src" "$f" && ok "tema: swaync style.css"
 
 for f in "$DOTS_DIR"/system/usr/local/bin/*; do
   src="/usr/local/bin/$(basename "$f")"

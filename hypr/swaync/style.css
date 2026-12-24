@@ -1,0 +1,275 @@
+/* ==========================================================================
+   Cyberpunk-Neon — estilo de swaync (notificaciones) de dotfiles-kali (MIT)
+   Misma estética que Waybar, rofi y las ventanas: esquinas cortadas a 45° con
+   filos de neón (cian arriba-izquierda, violeta/rosa abajo-derecha).
+
+   GTK4 no soporta clip-path: el corte es un degradado a 135° con extremos
+   transparentes. Por eso las tarjetas no usan border ni box-shadow.
+
+   El estilo original de KooL queda en ~/.config/swaync/style-kool.css:
+     cp ~/.config/swaync/style-kool.css ~/.config/swaync/style.css && swaync-client -rs
+   ========================================================================== */
+
+@define-color panel     rgba(12, 8, 26, 0.95);
+@define-color panel-cc  rgba(12, 8, 26, 0.97);
+@define-color panel-hi  rgba(28, 18, 56, 0.95);
+@define-color violet    #b967ff;
+@define-color cyan      #05d9e8;
+@define-color pink      #ff2a6d;
+@define-color yellow    #f9f002;
+@define-color text      #e4dcff;
+@define-color dim       #7a6f99;
+@define-color ink       #0b0716;
+
+* {
+  font-family: "JetBrainsMono Nerd Font";
+  font-weight: bold;
+  font-size: 1rem;
+  border-radius: 0;
+}
+
+/* ---- Tarjeta de notificación ------------------------------------------ */
+.notification-row { outline: none; background: transparent; }
+/* contenedores de swaync 0.12 que GTK4 pinta por defecto: deben ser transparentes
+   para que se vean las esquinas cortadas */
+.notification-background,
+.notification-row .notification-background,
+.notification-group,
+.notification-group-headers,
+.notification-group-collapse-button {
+  background: transparent;
+  box-shadow: none;
+  border: none;
+}
+.notification-background { padding: 0; }
+.notification-group-collapse-button { color: @violet; }
+.notification-row:focus, .notification-row:hover { background: transparent; }
+
+.notification {
+  padding: 8px 14px;
+  margin: 4px 6px;
+  border: none;
+  background-color: transparent;
+  background-image: linear-gradient(135deg,
+      transparent 9px,
+      @cyan 9.6px, @cyan 11px,
+      @panel 11.6px,
+      @panel calc(100% - 11.6px),
+      @violet calc(100% - 11px), @violet calc(100% - 9.6px),
+      transparent calc(100% - 9px));
+}
+/* urgencia: crítica en rosa, baja más apagada */
+.notification.critical {
+  background-image: linear-gradient(135deg,
+      transparent 9px,
+      @pink 9.6px, @pink 11px,
+      rgba(40, 6, 22, 0.94) 11.6px,
+      rgba(40, 6, 22, 0.94) calc(100% - 11.6px),
+      @pink calc(100% - 11px), @pink calc(100% - 9.6px),
+      transparent calc(100% - 9px));
+}
+.notification.low {
+  background-image: linear-gradient(135deg,
+      transparent 9px,
+      alpha(@violet, 0.6) 9.6px, alpha(@violet, 0.6) 11px,
+      @panel 11.6px,
+      @panel calc(100% - 11.6px),
+      alpha(@violet, 0.6) calc(100% - 11px), alpha(@violet, 0.6) calc(100% - 9.6px),
+      transparent calc(100% - 9px));
+}
+
+.notification-default-action,
+.notification-default-action:not(:only-child) {
+  margin: 0;
+  padding: 4px;
+  border: none;
+  background: transparent;
+}
+.notification-default-action:hover { background: alpha(@violet, 0.08); }
+
+.summary {
+  color: @cyan;
+  text-shadow: 0 0 6px alpha(@cyan, 0.7);
+  background: transparent;
+}
+.notification.critical .summary { color: @pink; text-shadow: 0 0 6px alpha(@pink, 0.7); }
+.time    { color: @dim; background: transparent; text-shadow: none; margin-right: 22px; font-size: 0.85rem; }
+.body    { color: @text; background: transparent; text-shadow: none; }
+.body-image { margin-top: 6px; }
+
+/* botón de cerrar: chip rosa cortado */
+.close-button {
+  min-width: 20px;
+  min-height: 20px;
+  margin: 6px 8px 0 0;
+  padding: 0;
+  border: none;
+  color: @ink;
+  box-shadow: none;
+  text-shadow: none;
+  background-color: transparent;
+  background-image: linear-gradient(135deg, transparent 4px, @pink 4.6px,
+                                    @pink calc(100% - 4.6px), transparent calc(100% - 4px));
+}
+.close-button:hover {
+  background-image: linear-gradient(135deg, transparent 4px, @yellow 4.6px,
+                                    @yellow calc(100% - 4.6px), transparent calc(100% - 4px));
+}
+
+/* acciones (botones dentro de la notificación) */
+.notification-action,
+.notification-action:first-child,
+.notification-action:last-child {
+  margin: 2px 4px 4px;
+  padding: 4px 8px;
+  border: none;
+  border-top: 1px solid alpha(@violet, 0.5);
+  background: alpha(@violet, 0.10);
+  color: @text;
+}
+.notification-action:hover { background: alpha(@cyan, 0.18); color: #ffffff; }
+
+.inline-reply { margin-top: 8px; }
+.inline-reply-entry {
+  background: @panel-hi;
+  color: @text;
+  caret-color: @cyan;
+  border: none;
+  border-bottom: 2px solid @violet;
+}
+.inline-reply-button {
+  margin-left: 4px;
+  background: alpha(@violet, 0.2);
+  border: none;
+  color: @text;
+}
+.inline-reply-button:hover { background: alpha(@cyan, 0.3); }
+.inline-reply-button:disabled { background: transparent; color: @dim; }
+
+.floating-notifications { background: transparent; }
+.blank-window { background: alpha(black, 0.15); }
+
+/* ---- Centro de control ------------------------------------------------- */
+.control-center {
+  padding: 10px 6px;
+  border: none;
+  color: @text;
+  background-color: transparent;
+  background-image: linear-gradient(135deg,
+      transparent 14px,
+      @cyan 14.6px, @cyan 16px,
+      @panel-cc 16.6px,
+      @panel-cc calc(100% - 16.6px),
+      @pink calc(100% - 16px), @pink calc(100% - 14.6px),
+      transparent calc(100% - 14px));
+}
+.control-center-list { background: transparent; }
+.control-center scrollbar, .control-center scrollbar trough { background: transparent; border: none; }
+.control-center scrollbar slider { min-width: 3px; background: alpha(@violet, 0.5); border: none; }
+.control-center scrollbar slider:hover { background: @cyan; }
+.control-center-list-placeholder { opacity: 0.5; color: @dim; }
+.control-center .notification-row:focus,
+.control-center .notification-row:hover { background: transparent; }
+
+/* título "Notifications" + botón de limpiar */
+.widget-title {
+  margin: 6px 14px 2px;
+  padding: 0 0 4px;
+  color: @cyan;
+  font-family: "Orbitron", "JetBrainsMono Nerd Font";
+  letter-spacing: 1px;
+  text-shadow: 0 0 6px alpha(@cyan, 0.7);
+  background: transparent;
+  border-bottom: 1px solid alpha(@violet, 0.5);
+}
+.widget-title > button {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 0.8rem;
+  padding: 2px 10px;
+  color: @pink;
+  text-shadow: none;
+  border: none;
+  background-color: transparent;
+  background-image: linear-gradient(135deg, transparent 5px, alpha(@pink, 0.18) 5.6px,
+                                    alpha(@pink, 0.18) calc(100% - 5.6px), transparent calc(100% - 5px));
+}
+.widget-title > button:hover {
+  color: @ink;
+  background-image: linear-gradient(135deg, transparent 5px, @pink 5.6px,
+                                    @pink calc(100% - 5.6px), transparent calc(100% - 5px));
+}
+
+/* no molestar */
+.widget-dnd {
+  margin: 6px 14px;
+  padding: 2px 0;
+  color: @text;
+  font-size: 0.9rem;
+  background: transparent;
+}
+.widget-dnd > switch {
+  border: none;
+  background: alpha(@violet, 0.3);
+}
+.widget-dnd > switch:checked { background: @pink; }
+.widget-dnd > switch slider { background: @text; }
+.widget-dnd > switch:checked slider { background: @ink; }
+
+.widget-label { margin: 6px 14px; }
+.widget-label > label { color: @text; font-size: 1rem; }
+
+/* rejilla de botones rápidos: chips cortados */
+.widget-buttons-grid {
+  margin: 6px 10px;
+  padding: 2px;
+  font-size: large;
+  color: @violet;
+  background: transparent;
+}
+.widget-buttons-grid > flowbox > flowboxchild > button {
+  margin: 2px;
+  border: none;
+  color: @text;
+  background-color: transparent;
+  background-image: linear-gradient(135deg, transparent 6px, @panel-hi 6.6px,
+                                    @panel-hi calc(100% - 6.6px), transparent calc(100% - 6px));
+}
+.widget-buttons-grid > flowbox > flowboxchild > button:hover,
+.widget-buttons-grid > flowbox > flowboxchild > button:checked {
+  color: @ink;
+  background-image: linear-gradient(135deg, transparent 6px, @violet 6.6px,
+                                    @cyan calc(100% - 6.6px), transparent calc(100% - 6px));
+}
+
+/* reproductor */
+.widget-mpris {
+  margin: 6px 10px;
+  padding: 6px 10px;
+  color: @text;
+  background-color: transparent;
+  background-image: linear-gradient(135deg, transparent 8px, @panel-hi 8.6px,
+                                    @panel-hi calc(100% - 8.6px), transparent calc(100% - 8px));
+}
+.widget-mpris > box > button { border: none; background: transparent; color: @violet; }
+.widget-mpris > box > button:hover { color: @cyan; }
+.widget-mpris-player { padding: 3px 6px; margin: 4px; }
+.widget-mpris-title { font-size: 1rem; color: @cyan; }
+.widget-mpris-subtitle { font-size: 0.8rem; color: @dim; }
+
+/* volumen y brillo */
+.widget-volume, .widget-backlight {
+  margin: 6px 14px;
+  padding: 2px 4px;
+  font-size: x-large;
+  color: @violet;
+  background: transparent;
+}
+.widget-volume > box > button { background: transparent; border: none; color: @violet; }
+.per-app-volume { background: @panel-hi; padding: 4px 8px 8px; margin: 0 8px 8px; color: @text; }
+
+scale trough { min-height: 6px; background: alpha(@violet, 0.2); border: none; }
+scale highlight, scale trough highlight { background-image: linear-gradient(to right, @violet, @cyan); border: none; }
+scale slider { min-width: 12px; min-height: 12px; background: @cyan; border: none; box-shadow: 0 0 6px alpha(@cyan, 0.8); }
+
+.widget-menubar > box > .menu-button-bar > button,
+.topbar-buttons > button { border: none; background: transparent; }

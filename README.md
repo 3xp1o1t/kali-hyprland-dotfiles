@@ -201,7 +201,7 @@ Se ejecuta antes del instant prompt de powerlevel10k para no provocar su aviso d
 
 ---
 
-## 5. Tema Cyberpunk-Neon (Waybar, ventanas y animaciones)
+## 5. Tema Cyberpunk-Neon (Waybar, ventanas, rofi, notificaciones y animaciones)
 
 Tema propio con estética cyberpunk: esquinas cortadas a 45°, filos de neón y la paleta
 violeta/cian a juego con catppuccin mocha (tmux y fastfetch). Se instala con `hypr-post`.
@@ -211,18 +211,26 @@ violeta/cian a juego con catppuccin mocha (tmux y fastfetch). Se instala con `hy
 | Waybar | `~/.config/hypr/waybar/style/Cyberpunk-Neon.css` | tres paneles con esquinas cortadas (filo cian arriba, violeta abajo), workspace activo en degradado, reloj en Orbitron, VPN cian/rosa y target amarillo según estado | `SUPER+CTRL+B` |
 | Ventanas | `UserConfigs/user_decorations.lua` | borde de 2 px con degradado cian→violeta→rosa que gira, esquinas cortadas (`rounding_power = 1.0`), halo violeta, blur con vibrancia | `local THEME = "wallust"` vuelve al de KooL |
 | Animaciones | `~/.config/hypr/animations/Cyberpunk.lua` (copiado a `user_animations.lua`) | ventanas con *popin* y rebote leve, escritorios con *slidefade*, giro del borde en bucle | `SUPER+SHIFT+A` |
-| Blur de Waybar | `UserConfigs/user_layer_rules.lua` | difumina el fondo de los paneles (no los huecos) | borrar el bloque `dotfiles-kali` |
+| rofi (lanzador y menús) | `~/.local/share/rofi/themes/Cyberpunk-Neon.rasi` | marco con esquinas cortadas, línea superior cian→violeta e inferior violeta→rosa, selección con acento cian; vale para todos los menús de KooL | `SUPER+CTRL+R` |
+| Notificaciones (swaync) | `~/.config/swaync/style.css` | tarjetas cortadas (críticas en rosa) y centro de control a juego | `cp ~/.config/swaync/style-kool.css ~/.config/swaync/style.css && swaync-client -rs` |
+| Blur | `UserConfigs/user_layer_rules.lua` | difumina el fondo de Waybar y swaync pero no lo transparente, para que se vean los cortes | borrar el bloque `dotfiles-kali` |
 | kitty (opcional) | `UserConfigs/kitty-themes/Cyberpunk-Neon.conf` | colores de la terminal con la misma paleta | `SUPER+CTRL+K` |
 
 Ajustes rápidos en `user_decorations.lua`: `rounding` es el tamaño del corte (18 por defecto),
 `shadow.range` el tamaño del halo y `border_size` el grosor del borde. La velocidad de giro del
 borde está en `animations/Cyberpunk.lua` (`borderangle`, más alto = más lento).
 
-> **Cómo se cortan las esquinas en Waybar:** GTK3 no soporta `clip-path`, así que cada panel es
-> un degradado a 135° con los extremos transparentes. Por eso los paneles no usan `border`
-> ni `box-shadow`: asomarían rectangulares por las esquinas.
+> **Cómo se cortan las esquinas:**
+> - **Waybar y swaync** (GTK3/GTK4) no soportan `clip-path`, así que cada panel es un degradado a
+>   135° con los extremos transparentes. Por eso no usan `border` ni `box-shadow`: asomarían
+>   rectangulares por las esquinas.
+> - **rofi** no admite paradas en px en sus degradados (ni variables `@color` dentro de ellos), así
+>   que el marco se arma con piezas: dos esquinas PNG de 20 px y líneas que se estiran. Las esquinas
+>   salen de `scripts/cyberpunk-rofi-corners.py` (cambia ahí la paleta y vuelve a ejecutarlo).
+> - **El blur de KooL** usa `ignore_alpha = 0`, que también difumina lo casi transparente y tapaba
+>   los cortes; el tema lo sube a 0.3 para Waybar y swaync.
 
-Para instalar sin activar el estilo de Waybar: `HTB_SET_STYLE=0 ./install.sh hypr-post`.
+Para instalar los archivos sin activar el tema en Waybar, rofi ni swaync: `HTB_SET_STYLE=0 ./install.sh hypr-post`.
 
 ## 6. Tema de login (SDDM): sddm-astronaut-theme
 

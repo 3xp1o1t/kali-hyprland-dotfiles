@@ -4,6 +4,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ## [Sin publicar]
 ### Añadido
+- Tema Cyberpunk-Neon para rofi (marco con esquinas cortadas en todos los menús) y swaync (tarjetas cortadas, críticas en rosa, centro de control a juego).
 - Tema Cyberpunk-Neon: estilo de Waybar con esquinas cortadas, bordes de neón con degradado giratorio y esquinas a 45° en las ventanas, preset de animaciones, blur de Waybar y tema de kitty opcional.
 - tmux-sessionx en `prefix + S` (sesiones con fzf).
 
@@ -15,6 +16,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 - Guías de contribución y traducción, plantillas de issues/PR, SECURITY.md y CI con shellcheck.
 
 ### Corregido
+- `config.rasi` de rofi acumulaba líneas `@theme` porque el selector de KooL no las comenta; al activar el tema se comentan.
 - Aviso de powerlevel10k "Console output during zsh initialization" al abrir tmux: fastfetch ahora corre antes del instant prompt.
 - `settarget` nunca escribía el bloque en `/etc/hosts` (`[[ -s /dev/stdin ]]` es falso en tuberías) y `clear` leía y truncaba `/etc/hosts` a la vez, con riesgo de vaciarlo.
 - Avisos de shellcheck en `sync.sh`, `20-docker.sh`, `30-hyprland.sh` y `htb_target.sh`.
