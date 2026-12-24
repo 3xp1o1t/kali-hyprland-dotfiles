@@ -7,7 +7,7 @@
 
 **Idiomas:** Español · *¿Quieres traducirlo? → [docs/TRANSLATING.md](docs/TRANSLATING.md)*
 
-![Escritorio: Hyprland con Waybar (módulos HTB), fastfetch con estado HTB y yazi](assets/screenshot-desktop.png)
+![Escritorio con el tema Cyberpunk-Neon: Waybar (módulos HTB), rofi, Thunar, tmux y fastfetch con estado HTB](assets/screenshot-desktop.png)
 
 Mi entorno de Kali Linux para estudiar ciberseguridad (Hack The Box): zsh + p10k + atuin,
 Hyprland (KooL Hyprland-Dots), Docker rootless para labs y TUIs (yazi, lazygit, lazydocker, btop).
