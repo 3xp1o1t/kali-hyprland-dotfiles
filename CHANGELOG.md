@@ -4,6 +4,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ## [Sin publicar]
 ### Añadido
+- Tema Cyberpunk-Neon para tmux (chips con esquinas cortadas, sesión en rosa con el prefijo activo, indicador COPY, colores de fingers y sessionx). Catppuccin queda como tema alternativo en `themes/catppuccin.conf`.
 - Tema Cyberpunk-Neon para rofi (marco con esquinas cortadas en todos los menús) y swaync (tarjetas cortadas, críticas en rosa, centro de control a juego).
 - Tema Cyberpunk-Neon: estilo de Waybar con esquinas cortadas, bordes de neón con degradado giratorio y esquinas a 45° en las ventanas, preset de animaciones, blur de Waybar y tema de kitty opcional.
 - tmux-sessionx en `prefix + S` (sesiones con fzf).

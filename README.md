@@ -166,7 +166,7 @@ No se activa por SSH, en TTY, en VS Code ni con `NO_TMUX=1`. Para abrir una term
 | `prefix + p` | pegar el buffer de tmux |
 | `prefix + r` | recargar `~/.tmux.conf` |
 
-Tema **catppuccin mocha** (barra arriba). Plugins:
+Tema **Cyberpunk-Neon** (barra arriba, chips con esquinas cortadas a juego con Waybar; ver sección 5). Plugins:
 | Atajo | Plugin | Qué hace |
 |---|---|---|
 | `prefix + F` | tmux-fingers | marca IPs, hashes, URLs y rutas; pulsa la letra del hint para copiar |
@@ -177,7 +177,8 @@ Tema **catppuccin mocha** (barra arriba). Plugins:
 | automático · `prefix + Ctrl+s` / `Ctrl+r` | resurrect + continuum | guarda las sesiones cada 15 min y las restaura al arrancar tmux (tras reiniciar) |
 | `prefix + S` | tmux-sessionx | gestor de sesiones con fzf, vista previa y zoxide |
 
-Cambiar el sabor del tema: `@catppuccin_flavor` en `~/.tmux.conf` (latte, frappe, macchiato, mocha).
+Cambiar de tema: en `~/.tmux.conf`, la línea `source-file ~/.config/tmux/themes/cyberpunk-neon.conf` carga el tema;
+cámbiala por `themes/catppuccin.conf` (el anterior, mocha redondeado), recarga con `prefix + r` y pulsa `prefix + I`.
 Gestionar plugins: `prefix + I` instala, `prefix + U` actualiza y `prefix + Alt+u` borra los que quitaste.
 
 ### fastfetch
@@ -204,7 +205,7 @@ Se ejecuta antes del instant prompt de powerlevel10k para no provocar su aviso d
 ## 5. Tema Cyberpunk-Neon (Waybar, ventanas, rofi, notificaciones y animaciones)
 
 Tema propio con estética cyberpunk: esquinas cortadas a 45°, filos de neón y la paleta
-violeta/cian a juego con catppuccin mocha (tmux y fastfetch). Se instala con `hypr-post`.
+violeta/cian/rosa. Se instala con `hypr-post` (y tmux con la etapa `dotfiles`).
 
 | Capa | Archivo | Qué hace | Cambiar / volver |
 |---|---|---|---|
@@ -213,6 +214,7 @@ violeta/cian a juego con catppuccin mocha (tmux y fastfetch). Se instala con `hy
 | Animaciones | `~/.config/hypr/animations/Cyberpunk.lua` (copiado a `user_animations.lua`) | ventanas con *popin* y rebote leve, escritorios con *slidefade*, giro del borde en bucle | `SUPER+SHIFT+A` |
 | rofi (lanzador y menús) | `~/.local/share/rofi/themes/Cyberpunk-Neon.rasi` | marco con esquinas cortadas, línea superior cian→violeta e inferior violeta→rosa, selección con acento cian; vale para todos los menús de KooL | `SUPER+CTRL+R` |
 | Notificaciones (swaync) | `~/.config/swaync/style.css` | tarjetas cortadas (críticas en rosa) y centro de control a juego | `cp ~/.config/swaync/style-kool.css ~/.config/swaync/style.css && swaync-client -rs` |
+| tmux | `~/.config/tmux/themes/cyberpunk-neon.conf` | chips con esquinas cortadas (glifos diagonales de Nerd Font): sesión violeta, **rosa mientras el prefijo está activo**, ventana actual violeta+cian, chip amarillo `COPY` en copy-mode; bordes, menús, popups, fingers y sessionx (fzf) con la misma paleta | `source-file` en `~/.tmux.conf` |
 | Blur | `UserConfigs/user_layer_rules.lua` | difumina el fondo de Waybar y swaync pero no lo transparente, para que se vean los cortes | borrar el bloque `dotfiles-kali` |
 | kitty (opcional) | `UserConfigs/kitty-themes/Cyberpunk-Neon.conf` | colores de la terminal con la misma paleta | `SUPER+CTRL+K` |
 
