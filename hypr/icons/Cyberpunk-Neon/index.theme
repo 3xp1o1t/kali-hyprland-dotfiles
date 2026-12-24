@@ -1,0 +1,22 @@
+[Icon Theme]
+Name=Cyberpunk-Neon
+Comment=Cyberpunk-Neon (dotfiles-kali): carpetas Sweet-Purple + iconos candy-icons
+# Orden de búsqueda: las pocas carpetas de aquí, luego Sweet-Purple (carpetas),
+# candy-icons (apps y tipos de archivo) y, para lo que falte, breeze-dark.
+# Los iconos propios de Kali (kali-*) salen de hicolor.
+Inherits=Sweet-Purple,candy-icons,breeze-dark,Adwaita,hicolor
+Directories=places/scalable,mimetypes/scalable
+
+[places/scalable]
+Size=48
+MinSize=16
+MaxSize=512
+Context=Places
+Type=Scalable
+
+[mimetypes/scalable]
+Size=48
+MinSize=16
+MaxSize=512
+Context=MimeTypes
+Type=Scalable

@@ -1,0 +1,206 @@
+/* ==========================================================================
+ * Cyberpunk-Neon — apps GTK3 (Thunar, Mousepad, Engrampa, Seahorse, ...)
+ * dotfiles-kali · MIT
+ *
+ * Base: adw-gtk3-dark, que respeta los colores con nombre de libadwaita, así
+ * que basta con redefinirlos. Encima, pocos toques neón y SÓLO sobre clases
+ * que Waybar no usa (Waybar también es GTK3 y lee este archivo).
+ * Se carga desde ~/.config/gtk-3.0/gtk.css; para quitarlo, borra el @import.
+ * ========================================================================== */
+
+/* ---- Paleta ---- */
+@define-color cpn_violet  #b967ff;
+@define-color cpn_cyan    #05d9e8;
+@define-color cpn_pink    #ff2a6d;
+@define-color cpn_yellow  #f9f002;
+@define-color cpn_ink     #0b0716;
+@define-color cpn_line    #2a1d52;
+
+/* ---- Colores con nombre de adw-gtk3 / libadwaita ---- */
+@define-color accent_color          #05d9e8;
+@define-color accent_bg_color       #b967ff;
+@define-color accent_fg_color       #0b0716;
+@define-color destructive_color     #ff4d85;
+@define-color destructive_bg_color  #ff2a6d;
+@define-color destructive_fg_color  #0b0716;
+@define-color success_color         #05d9e8;
+@define-color success_bg_color      #05b8c5;
+@define-color success_fg_color      #0b0716;
+@define-color warning_color         #f9f002;
+@define-color warning_bg_color      #d9d100;
+@define-color warning_fg_color      #0b0716;
+@define-color error_color           #ff4d85;
+@define-color error_bg_color        #ff2a6d;
+@define-color error_fg_color        #0b0716;
+
+@define-color window_bg_color       #0c081a;
+@define-color window_fg_color       #e4dcff;
+@define-color view_bg_color         #100b22;
+@define-color view_fg_color         #e4dcff;
+@define-color headerbar_bg_color    #150e2e;
+@define-color headerbar_fg_color    #e4dcff;
+@define-color headerbar_border_color #e4dcff;
+@define-color headerbar_backdrop_color #0f0a21;
+@define-color headerbar_shade_color rgba(0, 0, 0, 0.45);
+@define-color headerbar_darker_shade_color rgba(0, 0, 0, 0.6);
+@define-color sidebar_bg_color      #0f0a21;
+@define-color sidebar_fg_color      #e4dcff;
+@define-color sidebar_backdrop_color #0c081a;
+@define-color sidebar_shade_color   rgba(0, 0, 0, 0.4);
+@define-color sidebar_border_color  #2a1d52;
+@define-color card_bg_color         rgba(185, 103, 255, 0.07);
+@define-color card_fg_color         #e4dcff;
+@define-color card_shade_color      rgba(0, 0, 0, 0.4);
+@define-color dialog_bg_color       #150e2e;
+@define-color dialog_fg_color       #e4dcff;
+@define-color popover_bg_color      #150e2e;
+@define-color popover_fg_color      #e4dcff;
+@define-color popover_shade_color   rgba(0, 0, 0, 0.4);
+@define-color thumbnail_bg_color    #150e2e;
+@define-color thumbnail_fg_color    #e4dcff;
+@define-color shade_color           rgba(0, 0, 0, 0.4);
+@define-color scrollbar_outline_color rgba(0, 0, 0, 0.5);
+@define-color panel_bg_color        #0c081a;
+@define-color panel_fg_color        #e4dcff;
+
+/* nombres antiguos (apps GTK3 que no conocen los de libadwaita) */
+@define-color theme_bg_color            #0c081a;
+@define-color theme_fg_color            #e4dcff;
+@define-color theme_base_color          #100b22;
+@define-color theme_text_color          #e4dcff;
+@define-color theme_selected_bg_color   #b967ff;
+@define-color theme_selected_fg_color   #0b0716;
+@define-color theme_unfocused_bg_color  #0c081a;
+@define-color theme_unfocused_fg_color  #c9bfe8;
+@define-color theme_unfocused_base_color #100b22;
+@define-color theme_unfocused_text_color #c9bfe8;
+@define-color theme_unfocused_selected_bg_color #7d47b3;
+@define-color theme_unfocused_selected_fg_color #e4dcff;
+@define-color insensitive_bg_color      #0c081a;
+@define-color insensitive_fg_color      #7a6f99;
+@define-color insensitive_base_color    #100b22;
+@define-color unfocused_insensitive_color #5f5680;
+@define-color borders                   #2a1d52;
+@define-color unfocused_borders         #1f1640;
+
+/* ---- Barras: línea de neón inferior ---- */
+headerbar,
+.titlebar:not(headerbar) {
+  box-shadow: inset 0 -1px alpha(@cpn_cyan, 0.45);
+}
+menubar {
+  background-color: #0f0a21;
+  box-shadow: inset 0 -1px alpha(@cpn_violet, 0.35);
+}
+.primary-toolbar,
+toolbar {
+  background-color: #120c27;
+  box-shadow: inset 0 -1px alpha(@cpn_violet, 0.25);
+}
+
+/* ---- Selección: violeta translúcido; en listas, filo cian a la izquierda ---- */
+.view:selected,
+iconview:selected,
+treeview.view:selected,
+.view text selection,
+textview text selection:focus,
+entry selection {
+  background-color: alpha(@cpn_violet, 0.38);
+  color: #ffffff;
+}
+.sidebar row:selected,
+list row:selected,
+.navigation-sidebar row:selected {
+  background-color: alpha(@cpn_violet, 0.30);
+  box-shadow: inset 3px 0 @cpn_cyan;
+  color: #ffffff;
+}
+.view:hover:not(:selected),
+iconview:hover:not(:selected) {
+  background-color: alpha(@cpn_cyan, 0.08);
+}
+
+/* ---- Campos de texto: casi rectos, foco cian ---- */
+entry,
+spinbutton,
+.linked > entry {
+  border-radius: 2px;
+}
+entry:focus,
+spinbutton:focus,
+.path-bar entry:focus {
+  box-shadow: inset 0 0 0 1px @cpn_cyan, 0 0 6px alpha(@cpn_cyan, 0.35);
+}
+
+/* ---- Menús contextuales y popovers: marco violeta, hover con filo cian ---- */
+menu,
+.menu,
+.context-menu {
+  background-color: #120c27;
+  border: 1px solid alpha(@cpn_violet, 0.55);
+  border-radius: 0;
+  padding: 4px 0;
+}
+menu menuitem:hover,
+.menu menuitem:hover,
+.context-menu menuitem:hover {
+  background-color: alpha(@cpn_violet, 0.30);
+  box-shadow: inset 3px 0 @cpn_cyan;
+  color: #ffffff;
+}
+menu separator { background-color: alpha(@cpn_violet, 0.25); }
+popover.background {
+  border: 1px solid alpha(@cpn_violet, 0.55);
+  border-radius: 2px;
+}
+
+/* ---- Botones de acción: esquinas cortadas como los paneles de Waybar ---- */
+button.suggested-action,
+button.destructive-action {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  color: @cpn_ink;
+  font-weight: bold;
+}
+button.suggested-action {
+  background-color: transparent;
+  background-image: linear-gradient(135deg, transparent 7px, @cpn_violet 7px,
+                    @cpn_cyan calc(100% - 7px), transparent calc(100% - 7px));
+}
+button.suggested-action:hover {
+  background-image: linear-gradient(135deg, transparent 7px, #c98aff 7px,
+                    #4de6f0 calc(100% - 7px), transparent calc(100% - 7px));
+}
+button.destructive-action {
+  background-color: transparent;
+  background-image: linear-gradient(135deg, transparent 7px, @cpn_pink 7px,
+                    #ff5c8f calc(100% - 7px), transparent calc(100% - 7px));
+}
+
+/* ---- Pestañas (Thunar, Mousepad): la activa con línea cian ---- */
+notebook > header > tabs > tab {
+  border-radius: 0;
+}
+notebook > header > tabs > tab:checked {
+  background-color: alpha(@cpn_violet, 0.18);
+  box-shadow: inset 0 -2px @cpn_cyan;
+}
+
+/* ---- Barras de desplazamiento ---- */
+scrollbar slider {
+  background-color: alpha(@cpn_violet, 0.55);
+  border-radius: 0;
+}
+scrollbar slider:hover  { background-color: alpha(@cpn_cyan, 0.75); }
+scrollbar slider:active { background-color: @cpn_cyan; }
+
+/* ---- Progreso y barras de nivel ---- */
+progressbar progress,
+levelbar block.filled {
+  background-color: @cpn_cyan;
+  background-image: linear-gradient(90deg, @cpn_violet, @cpn_cyan);
+  border-radius: 0;
+}
+progressbar trough,
+levelbar trough { border-radius: 0; }

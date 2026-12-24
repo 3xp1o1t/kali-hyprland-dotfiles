@@ -1,0 +1,124 @@
+/* ==========================================================================
+ * Cyberpunk-Neon — apps GTK4 / libadwaita (Loupe, Monitor del sistema,
+ * Zenity, Yelp, pavucontrol, ...)
+ * dotfiles-kali · MIT
+ *
+ * libadwaita >= 1.6 usa variables CSS (--window-bg-color, ...) en vez de
+ * @define-color, así que se redefinen en :root. Las apps GTK4 sin libadwaita
+ * usan adw-gtk3-dark, que se basa en las mismas variables.
+ * swaync también es GTK4: por eso aquí sólo van colores y unas pocas reglas
+ * sobre clases que swaync no usa.
+ * Se carga desde ~/.config/gtk-4.0/gtk.css; para quitarlo, borra el @import.
+ * ========================================================================== */
+
+:root {
+  /* paleta */
+  --cpn-violet: #b967ff;
+  --cpn-cyan:   #05d9e8;
+  --cpn-pink:   #ff2a6d;
+  --cpn-yellow: #f9f002;
+  --cpn-ink:    #0b0716;
+
+  /* acento: violeta de fondo, cian para texto, enlaces y foco */
+  --accent-bg-color: #b967ff;
+  --accent-fg-color: #0b0716;
+  --accent-color:    #05d9e8;
+
+  --destructive-bg-color: #ff2a6d;
+  --destructive-fg-color: #0b0716;
+  --success-bg-color: #05b8c5;
+  --success-fg-color: #0b0716;
+  --warning-bg-color: #d9d100;
+  --warning-fg-color: #0b0716;
+  --error-bg-color:   #ff2a6d;
+  --error-fg-color:   #0b0716;
+
+  --window-bg-color: #0c081a;
+  --window-fg-color: #e4dcff;
+  --view-bg-color:   #100b22;
+  --view-fg-color:   #e4dcff;
+  --headerbar-bg-color: #150e2e;
+  --headerbar-fg-color: #e4dcff;
+  --headerbar-border-color: #e4dcff;
+  --headerbar-backdrop-color: #0f0a21;
+  --headerbar-shade-color: rgba(0, 0, 0, 0.45);
+  --headerbar-darker-shade-color: rgba(0, 0, 0, 0.6);
+  --sidebar-bg-color: #0f0a21;
+  --sidebar-fg-color: #e4dcff;
+  --sidebar-backdrop-color: #0c081a;
+  --sidebar-border-color: #2a1d52;
+  --sidebar-shade-color: rgba(0, 0, 0, 0.4);
+  --secondary-sidebar-bg-color: #0d091d;
+  --secondary-sidebar-fg-color: #e4dcff;
+  --secondary-sidebar-backdrop-color: #0c081a;
+  --secondary-sidebar-border-color: #2a1d52;
+  --secondary-sidebar-shade-color: rgba(0, 0, 0, 0.4);
+  --card-bg-color: rgba(185, 103, 255, 0.07);
+  --card-fg-color: #e4dcff;
+  --card-shade-color: rgba(0, 0, 0, 0.4);
+  --dialog-bg-color: #150e2e;
+  --dialog-fg-color: #e4dcff;
+  --popover-bg-color: #150e2e;
+  --popover-fg-color: #e4dcff;
+  --popover-shade-color: rgba(0, 0, 0, 0.4);
+  --overview-bg-color: #0f0a21;
+  --overview-fg-color: #e4dcff;
+  --thumbnail-bg-color: #150e2e;
+  --thumbnail-fg-color: #e4dcff;
+  --active-toggle-bg-color: rgba(185, 103, 255, 0.35);
+  --active-toggle-fg-color: #ffffff;
+  --shade-color: rgba(0, 0, 0, 0.4);
+  --scrollbar-outline-color: rgba(0, 0, 0, 0.5);
+  --border-color: rgba(185, 103, 255, 0.22);
+
+  /* esquinas: la ventana recta (Hyprland le hace el corte en diagonal) */
+  --window-radius: 0px;
+}
+
+/* nombres antiguos, para apps GTK4 que aún usan @define-color */
+@define-color accent_bg_color #b967ff;
+@define-color accent_fg_color #0b0716;
+@define-color accent_color    #05d9e8;
+@define-color window_bg_color #0c081a;
+@define-color window_fg_color #e4dcff;
+@define-color view_bg_color   #100b22;
+@define-color view_fg_color   #e4dcff;
+@define-color headerbar_bg_color #150e2e;
+@define-color headerbar_fg_color #e4dcff;
+@define-color popover_bg_color #150e2e;
+@define-color popover_fg_color #e4dcff;
+@define-color card_bg_color   rgba(185, 103, 255, 0.07);
+@define-color card_fg_color   #e4dcff;
+
+/* ---- Barra de título: línea de neón inferior ---- */
+headerbar {
+  box-shadow: inset 0 -1px rgba(5, 217, 232, 0.45);
+}
+
+/* ---- Barra lateral: selección violeta con filo cian ---- */
+.navigation-sidebar > row:selected,
+.boxed-list > row:selected {
+  background-color: rgba(185, 103, 255, 0.30);
+  box-shadow: inset 3px 0 #05d9e8;
+  color: #ffffff;
+}
+
+/* ---- Campos de texto: foco cian ---- */
+entry:focus-within,
+spinbutton:focus-within {
+  outline-color: rgba(5, 217, 232, 0.6);
+}
+
+/* ---- Menús emergentes: marco violeta ---- */
+popover.menu > contents,
+popover > contents {
+  border: 1px solid rgba(185, 103, 255, 0.55);
+  border-radius: 3px;
+}
+
+/* ---- Botón principal: degradado violeta -> cian ---- */
+button.suggested-action {
+  background-image: linear-gradient(135deg, #b967ff, #05d9e8);
+  color: #0b0716;
+  font-weight: bold;
+}

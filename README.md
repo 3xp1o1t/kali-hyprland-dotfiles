@@ -18,7 +18,7 @@ Objetivo: si rompo el sistema en una práctica, **lo recupero en minutos**.
 dotfiles-kali/
 ├── install.sh            # instalador por etapas (./install.sh para ver ayuda)
 ├── sync.sh               # guarda en el repo lo que no es symlink (hypr, /usr/local/bin...)
-├── scripts/              # una etapa por script (00-snapshot ... 60-hypr-post)
+├── scripts/              # una etapa por script (00-snapshot ... 65-desktop-theme)
 ├── stow/                 # paquetes GNU stow -> se enlazan en $HOME
 │   ├── zsh/              #   .zshrc, .p10k.zsh, ~/.config/zsh/{aliases,functions,tools}.zsh
 │   ├── tmux/  kitty/  nvim/  atuin/  lazygit/
@@ -73,7 +73,7 @@ cd ~/dotfiles-kali
 ```bash
 ./install.sh all
 ```
-Orden: `snapshot → packages → tools → docker → sddm-theme → hyprland → dotfiles → hypr-post`.
+Orden: `snapshot → packages → tools → docker → sddm-theme → hyprland → dotfiles → hypr-post → desktop-theme`.
 
 ### 2.3 O por etapas (recomendado la primera vez)
 ```bash
@@ -83,6 +83,7 @@ Orden: `snapshot → packages → tools → docker → sddm-theme → hyprland �
 ./install.sh sddm-theme          #    Tema de login sddm-astronaut (opcional)
 ./install.sh hyprland            # 4. Hyprland + KooL dots (interactivo, ver abajo)
 ./install.sh dotfiles hypr-post  # 5. Enlazar tu config y aplicar overrides
+./install.sh desktop-theme        #    Apps GTK/Qt, iconos y cursor Cyberpunk-Neon
 sudo reboot                      # 6. En SDDM elige la sesión "Hyprland"
 ```
 
@@ -202,10 +203,11 @@ Se ejecuta antes del instant prompt de powerlevel10k para no provocar su aviso d
 
 ---
 
-## 5. Tema Cyberpunk-Neon (Waybar, ventanas, rofi, notificaciones y animaciones)
+## 5. Tema Cyberpunk-Neon (Waybar, ventanas, apps, iconos, cursor, rofi, notificaciones y animaciones)
 
 Tema propio con estética cyberpunk: esquinas cortadas a 45°, filos de neón y la paleta
-violeta/cian/rosa. Se instala con `hypr-post` (y tmux con la etapa `dotfiles`).
+violeta/cian/rosa. Se instala con `hypr-post`; las apps GTK/Qt, los iconos y el cursor con
+`desktop-theme`, y tmux con la etapa `dotfiles`.
 
 | Capa | Archivo | Qué hace | Cambiar / volver |
 |---|---|---|---|
@@ -214,6 +216,10 @@ violeta/cian/rosa. Se instala con `hypr-post` (y tmux con la etapa `dotfiles`).
 | Animaciones | `~/.config/hypr/animations/Cyberpunk.lua` (copiado a `user_animations.lua`) | ventanas con *popin* y rebote leve, escritorios con *slidefade*, giro del borde en bucle | `SUPER+SHIFT+A` |
 | rofi (lanzador y menús) | `~/.local/share/rofi/themes/Cyberpunk-Neon.rasi` | marco con esquinas cortadas, línea superior cian→violeta e inferior violeta→rosa, selección con acento cian; vale para todos los menús de KooL | `SUPER+CTRL+R` |
 | Notificaciones (swaync) | `~/.config/swaync/style.css` | tarjetas cortadas (críticas en rosa) y centro de control a juego | `cp ~/.config/swaync/style-kool.css ~/.config/swaync/style.css && swaync-client -rs` |
+| Apps GTK (Thunar, Mousepad, pavucontrol, Loupe…) | `~/.config/gtk-3.0/cyberpunk-neon.css` y `gtk-4.0/cyberpunk-neon.css`, sobre el tema [adw-gtk3](https://github.com/lassekongo83/adw-gtk3) | fondo violeta oscuro, selección violeta con filo cian, foco cian, menús con marco violeta y botones de acción con esquinas cortadas; en libadwaita la ventana va recta para que Hyprland le haga el corte | `nwg-look` (tema GTK) o borrar el `@import` de `gtk.css` |
+| Iconos | `~/.icons/Cyberpunk-Neon` | carpetas [Sweet-Purple](https://github.com/EliverLara/Sweet-folders) con contorno neón + apps y tipos de archivo de [candy-icons](https://github.com/EliverLara/candy-icons); los iconos de Kali (`kali-*`) se mantienen y los `.pcap` llevan el de Wireshark | `nwg-look` → Icons; otras carpetas: `CPN_FOLDERS=Sweet-Rainbow ./install.sh desktop-theme` |
+| Cursor | `~/.icons/Cyberpunk-Neon-Cursors` | [Bibata](https://github.com/ful1e5/Bibata_Cursor) Original (puntas afiladas) recoloreado: relleno oscuro, contorno en degradado cian→violeta→rosa como el borde de las ventanas y spinner de espera con los cuatro neones; formatos Xcursor y hyprcursor | `nwg-look` → Mouse cursor y el bloque `dotfiles-kali: cursor` de `UserConfigs/user_env.lua` |
+| Apps Qt (Wireshark…) | `~/.config/qt6ct/colors/Cyberpunk-Neon.conf` (y qt5ct) | la misma paleta | `qt6ct` → Color scheme |
 | tmux | `~/.config/tmux/themes/cyberpunk-neon.conf` | chips con esquinas cortadas (glifos diagonales de Nerd Font): sesión violeta, **rosa mientras el prefijo está activo**, ventana actual violeta+cian, chip amarillo `COPY` en copy-mode; bordes, menús, popups, fingers y sessionx (fzf) con la misma paleta | `source-file` en `~/.tmux.conf` |
 | Blur | `UserConfigs/user_layer_rules.lua` | difumina el fondo de Waybar y swaync pero no lo transparente, para que se vean los cortes | borrar el bloque `dotfiles-kali` |
 | kitty (opcional) | `UserConfigs/kitty-themes/Cyberpunk-Neon.conf` | colores de la terminal con la misma paleta | `SUPER+CTRL+K` |
@@ -232,7 +238,18 @@ borde está en `animations/Cyberpunk.lua` (`borderangle`, más alto = más lento
 > - **El blur de KooL** usa `ignore_alpha = 0`, que también difumina lo casi transparente y tapaba
 >   los cortes; el tema lo sube a 0.3 para Waybar y swaync.
 
-Para instalar los archivos sin activar el tema en Waybar, rofi ni swaync: `HTB_SET_STYLE=0 ./install.sh hypr-post`.
+> **Iconos y cursor:**
+> - Thunar elige el icono más específico que exista en *cualquier* tema de la cadena, así que los
+>   tipos de archivo que candy no trae salían grises (de breeze). `scripts/cyberpunk-icon-aliases.py`
+>   recorre la base de datos MIME y los enlaza al icono genérico de candy de su familia.
+> - El cursor no se descarga hecho: `scripts/cyberpunk-cursor.py` toma los SVG de Bibata (que usan
+>   colores de marcador), los recolorea y genera el tema con `xcursorgen` y `hyprcursor-util`.
+>   Cambia la paleta al principio del script y vuelve a ejecutar `./install.sh desktop-theme`.
+> - Todo lo descargado va fijado: adw-gtk3 por sha256 y candy-icons, Sweet-folders y Bibata por
+>   commit exacto.
+
+Las apps abiertas toman el tema GTK al reabrirlas; el cursor de Hyprland cambia al momento.
+Para instalar los archivos sin activar nada: `HTB_SET_STYLE=0 ./install.sh hypr-post desktop-theme`.
 
 ## 6. Tema de login (SDDM): sddm-astronaut-theme
 

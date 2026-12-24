@@ -43,3 +43,8 @@ p7zip-full
 imagemagick
 # --- backups
 timeshift
+# --- tema de escritorio (65-desktop-theme.sh): generar el cursor
+x11-apps
+hyprcursor-util
+gir1.2-gdkpixbuf-2.0
+librsvg2-common

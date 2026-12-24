@@ -21,8 +21,8 @@ jobs:
         run: zsh -n stow/zsh/.zshrc stow/zsh/.config/zsh/*.zsh
       - name: shellcheck
         run: shellcheck -x -S warning install.sh sync.sh scripts/*.sh stow/htb/.config/bin/*.sh system/usr/local/bin/settarget system/usr/local/bin/screenshot system/usr/local/bin/kitty_start
-      - name: Python (generador de layout de waybar)
-        run: python3 -m py_compile scripts/htb-waybar-layout.py
+      - name: Python (scripts del repo)
+        run: python3 -m py_compile scripts/htb-waybar-layout.py scripts/cyberpunk-cursor.py scripts/cyberpunk-icon-aliases.py scripts/cyberpunk-rofi-corners.py
       - name: Buscar secretos obvios
         run: |
           if git grep -n -I -E 'BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_|glpat-|AKIA[0-9A-Z]{16}|xox[baprs]-' -- . ':!.github/workflows/lint.yml'; then

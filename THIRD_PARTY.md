@@ -17,5 +17,8 @@ Se descargan durante la instalación (no se incluyen en el repo):
 | [sddm-astronaut-theme](https://github.com/Keyitdev/sddm-astronaut-theme) | GPL-3.0 |
 | [powerlevel10k](https://github.com/romkatv/powerlevel10k), [tpm](https://github.com/tmux-plugins/tpm) y plugins de tmux | MIT |
 | [yazi](https://github.com/sxyazi/yazi), [lazydocker](https://github.com/jesseduffield/lazydocker), [dive](https://github.com/wagoodman/dive) | MIT |
+| [adw-gtk3](https://github.com/lassekongo83/adw-gtk3) (tema GTK base) | LGPL-2.1 |
+| [candy-icons](https://github.com/EliverLara/candy-icons) y [Sweet-folders](https://github.com/EliverLara/Sweet-folders) (iconos) | GPL-3.0 |
+| [Bibata Cursor](https://github.com/ful1e5/Bibata_Cursor): el cursor `Cyberpunk-Neon-Cursors` se genera a partir de su código y es obra derivada (lleva su `LICENSE` dentro) | GPL-3.0 |
 
 Los wallpapers no se incluyen: son arte de terceros. Pon los tuyos en `wallpapers/`.

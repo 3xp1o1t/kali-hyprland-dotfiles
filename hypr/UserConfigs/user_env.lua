@@ -12,3 +12,10 @@
 -- hl.env("GDK_SCALE", "1")
 -- hl.env("QT_SCALE_FACTOR", "1")
 hl.env("WEATHER_UNITS", "metric")
+
+-- >>> dotfiles-kali: cursor Cyberpunk-Neon >>>
+hl.env("XCURSOR_THEME", "Cyberpunk-Neon-Cursors")
+hl.env("XCURSOR_SIZE", "24")
+hl.env("HYPRCURSOR_THEME", "Cyberpunk-Neon-Cursors")
+hl.env("HYPRCURSOR_SIZE", "24")
+-- <<< dotfiles-kali: cursor Cyberpunk-Neon <<<
