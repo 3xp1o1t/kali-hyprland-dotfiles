@@ -201,6 +201,46 @@ Se ejecuta antes del instant prompt de powerlevel10k para no provocar su aviso d
 | `ff` | fastfetch con estado HTB |
 | `d`, `dc`, `dps`, `drootless`, `drootful` | docker |
 
+### Espacio de trabajo HTB en tmux (`40-htb.zsh`)
+`tmux-htb <maquina> <ip>` (o `tmux-htb` a secas si ya fijaste el target) crea la sesión
+`htb-<maquina>` en `~/htb/<maquina>/` y te cambia a ella:
+
+| Ventana / panel | Qué hace |
+|---|---|
+| `recon` · izquierda | `htb-scan`: todos los puertos TCP (`nmap/allPorts`) → versiones y scripts en los abiertos (`nmap/targeted`, también en XML) → top 100 UDP (`nmap/udp`). Pide sudo una vez y copia los puertos al portapapeles |
+| `recon` · arriba derecha | `htb-web`: espera a la fase TCP, detecta qué puertos hablan HTTP(S), pasa `whatweb`, avisa si redirige a un dominio que aún no está en `/etc/hosts` y deja **escrito** el `ffuf` de directorios (revísalo y pulsa Enter) |
+| `recon` · abajo derecha | `htb-info`: objetivo, tu IP de tun0, carpetas de resultados y wordlists |
+| `notes` | `notes.md` con una plantilla (recon, enumeración, acceso, escalada, credenciales, flags, lecciones aprendidas) |
+| `work` | shell libre en la carpeta de la máquina |
+
+Los tres paneles de `recon` se graban solos en `logs/`. Si vuelves a ejecutar `tmux-htb` con la
+sesión ya creada, solo te lleva a ella.
+
+| Comando | Qué hace |
+|---|---|
+| `rec` | graba la salida de este panel en `logs/` de la máquina (o `~/htb/logs`); `rec` otra vez para parar. Atajo de tmux equivalente: `prefix + Shift+P` |
+| `hbox` | los comandos que ejecutaste en esta carpeta, con fecha (atuin guarda todo tu historial) |
+| `$WL_DIRS`, `$WL_COMMON`, `$WL_VHOSTS` | wordlists de SecLists para ffuf/feroxbuster |
+| `HTB_AUTORUN=0 tmux-htb ...` | deja `htb-scan` y `htb-web` escritos sin lanzarlos |
+| `HTB_UDP=0` | `htb-scan` sin la fase UDP |
+
+### Git
+| Alias | Comando |
+|---|---|
+| `g` | `git` |
+| `gst` | `git status -sb` (no `gs`: es Ghostscript) |
+| `ga` / `gaa` | `git add` / `git add -A` |
+| `gc` / `gcm "msg"` / `gca` | `git commit` / `commit -m` / `commit --amend --no-edit` |
+| `gp` / `gpf` / `gpl` | `git push` / `push --force-with-lease` / `git pull` |
+| `gf` | `git fetch --all --prune` |
+| `gd` / `gds` | `git diff` / `diff --staged` |
+| `gl` / `gla` | log en grafo (últimos 20 / todas las ramas) |
+| `gb` / `gsw` / `gcb` | ramas / `git switch` / `switch -c` |
+| `grs` | `git restore` |
+| `gsta` / `gstp` | `git stash push -u` / `git stash pop` |
+| `gundo` | deshace el último commit y conserva los cambios |
+| `gcl` | `git clone --depth 1` |
+
 ---
 
 ## 5. Tema Cyberpunk-Neon (Waybar, ventanas, apps, iconos, cursor, rofi, notificaciones y animaciones)

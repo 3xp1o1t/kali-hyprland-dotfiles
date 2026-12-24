@@ -19,4 +19,11 @@ require("lazy").setup({ { import = "shellvik.plugins" }, { import = "shellvik.pl
   change_detection = {
     notify = false,
   },
+  performance = {
+    rtp = {
+      -- lazy reinicia el runtimepath y dejaba fuera /usr/lib/nvim, donde Debian/Kali
+      -- instala los parsers de treesitter (sin ellos, abrir un .md daba error)
+      paths = { "/usr/lib/nvim" },
+    },
+  },
 })

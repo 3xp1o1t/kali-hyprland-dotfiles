@@ -4,6 +4,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ## [Sin publicar]
 ### Añadido
+- `tmux-htb`: sesión por máquina con nmap encadenado (`htb-scan`), detección web + whatweb + ffuf listo (`htb-web`), resumen (`htb-info`), notas con plantilla y paneles grabados. `rec` para grabar un panel, `hbox` para el historial de la carpeta y variables de wordlists.
+- Alias de git (`gst`, `ga`, `gcm`, `gp`, `gpl`, `gl`, `gundo`, ...).
 - Etapa `desktop-theme`: apps GTK3/GTK4 (adw-gtk3 + CSS Cyberpunk-Neon), iconos Cyberpunk-Neon (Sweet-Purple + candy-icons, con alias de tipos de archivo), cursor Cyberpunk-Neon-Cursors generado desde Bibata (Xcursor + hyprcursor) y paleta para qt5ct/qt6ct.
 - Tema Cyberpunk-Neon para tmux (chips con esquinas cortadas, sesión en rosa con el prefijo activo, indicador COPY, colores de fingers y sessionx). Catppuccin queda como tema alternativo en `themes/catppuccin.conf`.
 - Tema Cyberpunk-Neon para rofi (marco con esquinas cortadas en todos los menús) y swaync (tarjetas cortadas, críticas en rosa, centro de control a juego).
@@ -18,6 +20,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 - Guías de contribución y traducción, plantillas de issues/PR, SECURITY.md y CI con shellcheck.
 
 ### Corregido
+- nvim: lazy.nvim dejaba `/usr/lib/nvim` fuera del runtimepath y abrir un `.lua` o `.md` fallaba (sin parser de treesitter); el plugin pedía `nvim-treesitter.config` en lugar de `nvim-treesitter.configs`.
 - `kitty.conf` se guardaba con la ruta absoluta del home que escribe el selector de temas de KooL; `sync.sh` la cambia por `~` y avisa de otras rutas del home, y el CI falla si aparece alguna.
 - `config.rasi` de rofi acumulaba líneas `@theme` porque el selector de KooL no las comenta; al activar el tema se comentan.
 - Aviso de powerlevel10k "Console output during zsh initialization" al abrir tmux: fastfetch ahora corre antes del instant prompt.
