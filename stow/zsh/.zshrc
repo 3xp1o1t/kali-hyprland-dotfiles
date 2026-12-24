@@ -17,6 +17,10 @@ fi
 # Fix Java en WMs tiling (Burp, Ghidra, etc.)
 export _JAVA_AWT_WM_NONREPARENTING=1
 
+# fastfetch al crear una sesión de tmux. Va antes del instant prompt: cualquier
+# salida después de él dispara el aviso de p10k.
+[[ -r ~/.config/zsh/lib/fastfetch.zsh ]] && source ~/.config/zsh/lib/fastfetch.zsh
+
 # Powerlevel10k instant prompt. Debe quedar arriba del todo.
 if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"

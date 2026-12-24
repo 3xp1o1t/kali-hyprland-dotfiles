@@ -183,7 +183,8 @@ Gestionar plugins: `prefix + I` instala, `prefix + U` actualiza y `prefix + Alt+
 ### fastfetch
 `ff` muestra el logo de Kali, el sistema y una sección **HTB** (IP de tun0, target activo y contenedores Docker).
 Config: `~/.config/fastfetch/htb.jsonc` (no toca las de KooL). Sale sola al **crear** una sesión de tmux,
-no en cada split ni al reengancharse; para desactivarlo: `export FASTFETCH_ON_START=0` en `~/.zshrc.local`.
+no en cada split ni al reengancharse; para desactivarlo: `export FASTFETCH_ON_START=0` en `~/.zshenv`.
+Se ejecuta antes del instant prompt de powerlevel10k para no provocar su aviso de "console output".
 
 ### Funciones / alias de zsh
 | Comando | Qué hace |
